@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philosophy Through the Ages</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2305050c%27/%3E%3Cpath d=%27M3 10 Q16 4 29 10 M3 16 Q16 22 29 16 M3 22 Q16 16 29 22%27 fill=%27none%27 stroke-width=%271.6%27 stroke=%27%23e8b563%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%272.6%27 fill=%27%23ece8df%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, hushed: a companion volume to The Unfolding, Quantum Verse and Higher Dimensions
+   IDEA   a river of time with three braided currents (philosophy, the arts, science) running through each age's spirit
+   PICTURE a full-bleed night field: each era's Zeitgeist drawn as its own motif (spheres, epicycles, rose window, perspective, clockwork, light, storm, shards, chaos, network), with every figure a star on its current and influence drawn as threads
+   COLOUR void #05050c, ink #ece8df; the atlas's three chip colours as the three currents: gold for mind, magenta for art, cyan for science; each era tints the whole page
+   TYPE   Cormorant Garamond italic for names and ages, IBM Plex Sans to read, Plex Mono for the clock
+   LAYOUT stage on top (picture, clock, scrubber); below, the age: Zeitgeist and compass, three columns of minds, the braid; then STEM through the ages as six rows. Phone: stage, then everything stacked */
+:root{color-scheme:dark;--void:#05050c;--ink:#ece8df;--dim:#a6a3b6;--faint:#6f6c82;--line:rgba(236,232,223,.14);--m:#e8b563;--a:#e07bd0;--s:#7fd6ff;--hue:#e8c37a;
+--disp:"Cormorant Garamond","Iowan Old Style",Georgia,serif;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--void);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--hue) 70%,transparent)}
+a:hover{color:var(--hue)}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--hue);outline-offset:2px}
+.stage{position:relative;height:clamp(480px,74svh,740px);overflow:hidden;border-bottom:1px solid var(--line)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#cv.drag{cursor:grabbing}
+.shade{text-shadow:0 0 3px var(--void),0 0 10px var(--void),0 1px 22px var(--void)}
+.mark{position:absolute;top:14px;left:max(16px,3vw);pointer-events:none;display:flex;flex-direction:column;gap:2px}
+.mark h1{margin:0;font:italic 500 clamp(24px,3.4vw,34px)/1.05 var(--disp);letter-spacing:-.01em}
+.clock{font:14px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.clock span{color:var(--hue)}
+#rate{font:12px var(--mono);color:var(--dim);min-height:1.4em}
+.legend{position:absolute;top:18px;right:max(16px,3vw);display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:flex-end;font-size:13px;color:var(--dim);pointer-events:none;max-width:46%}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.hud{position:absolute;left:0;right:0;bottom:0;padding:56px max(16px,3vw) 14px;background:linear-gradient(to top,rgba(5,5,12,.94) 35%,rgba(5,5,12,0));display:flex;gap:12px;align-items:flex-start}
+.btn{background:rgba(5,5,12,.55);border:1px solid var(--line);border-radius:3px;padding:0 14px;height:44px;min-width:76px;cursor:pointer;font-size:14px}
+.btn:hover,.btn[aria-pressed=true]{border-color:var(--hue);color:var(--hue)}
+.track{flex:1;display:flex;flex-direction:column}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:rgba(236,232,223,.3)}
+input[type=range]::-moz-range-track{height:1px;background:rgba(236,232,223,.3)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--hue);margin-top:-10px;box-shadow:0 0 18px var(--hue)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--hue);box-shadow:0 0 18px var(--hue)}
+.ticks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin-top:-8px}
+.ticks button{background:none;border:0;border-left:1px solid var(--line);padding:4px 2px 2px;font-size:12px;color:var(--faint);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:26px}
+.ticks button:hover,.ticks button[aria-current=true]{color:var(--ink)}
+.ticks button[aria-current=true]{border-left-color:var(--hue)}
+.card{position:absolute;top:84px;right:max(16px,3vw);width:min(350px,40%);max-height:calc(100% - 210px);overflow:auto;background:rgba(8,8,18,.9);border:1px solid var(--line);border-radius:4px;padding:16px 18px 14px;display:none;backdrop-filter:blur(6px)}
+.card.on{display:block}
+.card h3{margin:0 34px 2px 0;font:italic 500 28px/1.05 var(--disp)}
+.card .dt{font:13px var(--mono);color:var(--dim)}
+.card p{margin:10px 0;font-size:15px}
+.card h4{margin:12px 0 6px;font:500 13px var(--sans);color:var(--dim)}
+.x{position:absolute;top:8px;right:8px;width:40px;height:40px;background:none;border:0;color:var(--dim);font-size:22px;cursor:pointer}
+.x:hover{color:var(--ink)}
+.chip{display:inline-block;border:1px solid currentColor;border-radius:2px;padding:1px 7px;font-size:12px;margin-top:6px;white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:none;border:1px solid var(--line);border-radius:14px;padding:5px 11px;font-size:13px;cursor:pointer;min-height:32px}
+.pill:hover{border-color:currentColor}
+.echo{display:inline-block;margin-top:12px;font-size:14px}
+.band{padding:clamp(28px,4vw,60px) max(16px,5vw)}
+.wrap{max-width:1240px;margin:0 auto}
+.ehead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;justify-content:space-between}
+.ehead h2{margin:0;font:italic 500 clamp(36px,5vw,52px)/1.05 var(--disp);letter-spacing:-.02em;text-wrap:balance}
+.yrs{font:14px var(--mono);color:var(--hue);margin-top:6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#q{height:44px;width:min(240px,60vw);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:3px;color:var(--ink);padding:0 12px;font:16px var(--sans)}
+.zg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px 48px;margin-top:28px}
+blockquote{margin:0;font:italic 500 clamp(24px,2.8vw,32px)/1.18 var(--disp);color:var(--ink);text-wrap:balance}
+cite{display:block;margin-top:8px;font:normal 14px var(--sans);color:var(--dim)}
+.zg p{max-width:68ch;color:#d6d2c8}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:18px 0 0}
+dt{color:var(--hue);font-size:14px;padding-top:1px}
+dd{margin:0;font-size:15px}
+.comp{border:1px solid var(--line);border-radius:4px;padding:18px 20px;background:color-mix(in srgb,var(--hue) 5%,var(--void));align-self:start}
+.comp h3{margin:0 0 2px;font:italic 500 26px/1.1 var(--disp)}
+.comp .sub{font-size:14px;color:var(--dim);margin:0 0 14px}
+.ax{display:grid;grid-template-columns:5.2em minmax(0,1fr) 5.2em;align-items:center;gap:10px;margin:12px 0;font-size:14px}
+.ax span:last-child{text-align:right}
+.rail{position:relative;height:22px}
+.rail::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(236,232,223,.28)}
+.rail::after{content:"";position:absolute;left:50%;top:5px;bottom:5px;width:1px;background:rgba(236,232,223,.2)}
+.dot,.ghost{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;transition:left .9s cubic-bezier(.16,1,.3,1)}
+.dot{background:var(--hue);box-shadow:0 0 12px var(--hue);z-index:1}
+.ghost{border:1px dashed var(--dim)}
+.comp .note{font-size:13px;color:var(--faint);margin:10px 0 0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.col h3{margin:0 0 10px;font:500 15px var(--sans);display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.col h3 i{width:10px;height:10px;border-radius:50%}
+.col h3 b{margin-left:auto;font:400 13px var(--mono);color:var(--faint)}
+.fi{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(236,232,223,.07);padding:12px 6px 12px 0;cursor:pointer}
+.fi:hover .nm,.fi[aria-pressed=true] .nm{color:var(--lc)}
+.fi[aria-pressed=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 10%,transparent),transparent)}
+.nm{font:italic 500 22px/1.1 var(--disp)}
+.fi .dt{font:12.5px var(--mono);color:var(--faint);margin-left:8px;white-space:nowrap}
+.fd{display:block;font-size:13px;color:var(--lc);margin-top:2px}
+.id{display:block;font-size:15px;color:#c9c5bb;margin-top:3px}
+.braid{background:color-mix(in srgb,var(--hue) 9%,var(--void));border-block:1px solid var(--line)}
+.bg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px}
+.braid h3{margin:0 0 10px;font:italic 500 32px/1.1 var(--disp)}
+.braid p{margin:0;max-width:70ch;font-size:17px}
+.ech{list-style:none;margin:0;padding:0}
+.ech li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ech small{display:block;color:var(--dim);font-size:13px}
+.stem h2{margin:0;font:italic 500 clamp(32px,4.4vw,46px)/1.05 var(--disp)}
+.stem .lead{color:var(--dim);max-width:70ch;margin:8px 0 26px}
+.srow{display:grid;grid-template-columns:13em minmax(0,1fr);gap:16px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.srow .lb{font-size:15px}
+.srow .lb small{display:block;font-size:13px;color:var(--faint);line-height:1.35}
+.strip{position:relative;height:46px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
+.strip>span{border-left:1px solid rgba(236,232,223,.06)}
+.strip>span.cur{background:color-mix(in srgb,var(--hue) 12%,transparent)}
+.sd{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:0;background:none;cursor:pointer;padding:0}
+.sd::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--s);opacity:.55;transition:transform .2s,opacity .2s}
+.sd.in::before{opacity:1;box-shadow:0 0 10px var(--s)}
+.sd:hover::before,.sd[aria-pressed=true]::before{transform:scale(1.7);opacity:1}
+.saxis{display:grid;grid-template-columns:13em minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:6px}
+.saxis div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));font-size:12px;color:var(--faint)}
+.saxis span{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+#sname{min-height:1.6em;margin-top:12px;font-size:15px;color:var(--dim)}
+footer{padding:28px max(16px,5vw) 40px;color:var(--faint);font-size:14px;border-top:1px solid var(--line)}
+footer p{max-width:80ch;margin:0 auto 8px;max-width:1240px}
+@media (max-width:1100px){.ticks button{color:transparent}.ticks button[aria-current=true]{color:var(--ink);overflow:visible}}
+@media (max-width:900px){.zg,.bg{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols .col:last-child{grid-column:1/-1}}
+@media (max-width:600px){
+ .stage{height:clamp(460px,78svh,640px)}
+ .legend{top:74px;right:auto;left:16px;max-width:none;justify-content:flex-start;font-size:12px;gap:4px 12px}
+ .hud{flex-wrap:wrap;padding-top:40px}.hud .track{order:3;flex-basis:100%}
+ .hud .btn{flex:1}
+ .card{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;max-height:58svh;border-radius:12px 12px 0 0;z-index:20;box-shadow:0 -10px 40px rgba(0,0,0,.6)}
+ .cols{grid-template-columns:minmax(0,1fr)}
+ .srow,.saxis{grid-template-columns:minmax(0,1fr)}.saxis>i{display:none}
+ .saxis span:nth-child(even){visibility:hidden}
+ .ax{grid-template-columns:4.6em minmax(0,1fr) 4.6em;font-size:13px}
+ dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){.dot,.ghost{transition:none}}
+</style>
+</head>
+<body>
+<section class="stage" id="stage">
+ <canvas id="cv" aria-label="A river of time with three currents, philosophy, the arts and science, each figure a star. Drag sideways to travel through the ages; tap a star to see its threads of influence."></canvas>
+ <div class="mark shade">
+  <h1>Philosophy Through the Ages</h1>
+  <div class="clock" aria-live="off"><b id="yr">500 BCE</b> &nbsp;<span id="ename">The Axial Age</span></div>
+  <div id="rate"></div>
+ </div>
+ <div class="legend shade"><span><i style="background:var(--m)"></i>Philosophy</span><span><i style="background:var(--a)"></i>Arts &amp; culture</span><span><i style="background:var(--s)"></i>Science &amp; technology</span></div>
+ <aside class="card" id="card" aria-live="polite"></aside>
+ <div class="hud">
+  <button class="btn" id="play" type="button" aria-pressed="false">Play</button>
+  <div class="track">
+   <input id="t" type="range" min="0" max="9.999" step="0.001" value="0.5" aria-label="Position in history">
+   <div class="ticks" id="ticks"></div>
+  </div>
+  <button class="btn" id="snd" type="button" aria-pressed="false" title="Hear each age's music">Sound</button>
+ </div>
+</section>
+
+<main id="era">
+ <section class="band"><div class="wrap">
+  <div class="ehead">
+   <div><h2 id="eh">The Axial Age</h2><div class="yrs" id="ey">c. 800–300 BCE</div></div>
+   <div class="tools">
+    <button class="btn" id="prev" type="button">Earlier</button>
+    <button class="btn" id="next" type="button">Later</button>
+    <input id="q" list="names" placeholder="Find a mind" autocomplete="off" aria-label="Find a figure">
+    <datalist id="names"></datalist>
+   </div>
+  </div>
+  <div class="zg">
+   <div>
+    <blockquote id="zq"></blockquote><cite id="zc"></cite>
+    <p id="zt"></p>
+    <dl>
+     <dt>The age asked</dt><dd id="zask"></dd>
+     <dt>Root metaphor</dt><dd id="zmet"></dd>
+     <dt>Sound of the age</dt><dd id="zsnd"></dd>
+    </dl>
+   </div>
+   <div class="comp">
+    <h3>Zeitgeist compass</h3>
+    <p class="sub">Where the age leaned. The dashed ring is the age before.</p>
+    <div id="axes"></div>
+    <p class="note"><span class="chip" style="color:var(--a)">Interpretation</span>&nbsp; A historian's judgement, not a measurement.</p>
+   </div>
+  </div>
+  <div class="cols" id="cols"></div>
+ </div></section>
+ <section class="band braid"><div class="wrap bg">
+  <div><h3>How the strands braid</h3><p id="braid"></p></div>
+  <div><h3 style="font-size:24px">Echoes in your atlas</h3><ul class="ech" id="ech"></ul></div>
+ </div></section>
+</main>
+
+<section class="band stem"><div class="wrap">
+ <h2>STEM through the ages</h2>
+ <p class="lead">Six disciplines across the same ten ages. Each dot is a milestone; the lit column is the age you are in. Tap one to follow its threads back into philosophy and the arts.</p>
+ <div id="stem"></div>
+ <div class="saxis"><i></i><div id="saxis"></div></div>
+ <div id="sname"></div>
+</div></section>
+
+<footer>
+ <p>Dates are approximate, and floruits stand in where births are unknown. The river stretches time so each age gets a screen: 500 years of the Axial Age take the same width as the 46 years since 1980. Threads mark documented influence, including influence by reaction; the compass and root metaphors are interpretation.</p>
+ <p>Companions: <a href="https://claude.ai/artifact/5vz346gdLFoWywSLDK4a1X">The Unfolding</a>, <a href="https://claude.ai/artifact/Lon9Gy1FYH6uv8qybZxrfW">Quantum Verse</a>, <a href="https://claude.ai/artifact/4jfnXs4haF3JHGT7C78aGz">Higher Dimensions</a>, <a href="https://claude.ai/artifact/2995zK43Qkazd4zdbMe5hS">Psychedelic Mandelbrot</a>, <a href="https://claude.ai/artifact/FKLFP9afZm4ZZSjKY7v7ia">The Elements</a>.</p>
+</footer>
+
+<script>
+{
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- the ages ---------- */
+const B=[-800,-300,400,1300,1600,1700,1789,1870,1945,1980,2027];
+const ERA=[
+{id:"axial",n:"The Axial Age",s:"Axial",y:"c. 800–300 BCE",h:"#e8c37a",
+q:"The unexamined life is not worth living.",c:"Socrates, in Plato’s Apology",
+ask:"What is everything made of, and how should a person live?",met:"The cosmos as harmony. In Greek, kosmos meant both ‘world’ and ‘beautiful arrangement’.",snd:"Pythagorean tuning: a drone on the fifth under a plucked, lyre-like line built from 3:2 ratios.",
+z:"Across Greece, India and China, within a few centuries, people stepped back from myth and asked for reasons. Karl Jaspers called it the Axial Age: Confucius, the Buddha, Laozi and the Greek philosophers each, independently, made the individual mind answerable to an order larger than the tribe. The turn from mythos to logos happened in markets, courts and wandering schools, not temples.",
+b:"Here the strands are one strand. Pythagoras’s discovery that consonant intervals are simple ratios of string length made music the first mathematical physics, and the harmony of the spheres would still guide Kepler 2,100 years later. Plato banned certain musical modes from his ideal city because he believed they shaped character. The Parthenon’s proportions and Polykleitos’s Canon tried to make beauty measurable, and Democritus’s atoms were a philosopher’s guess that physics would confirm 2,300 years on.",
+k:[.2,-.6,-.5,-.9]},
+{id:"hellenistic",n:"Hellenistic & Roman",s:"Hellenistic",y:"300 BCE – 400 CE",h:"#dccaa6",
+q:"People are disturbed not by things, but by their judgements about things.",c:"Epictetus, Enchiridion 5",
+ask:"How can I be free and calm in a world I cannot control?",met:"The soul as an inner citadel: a fortress no emperor can enter.",snd:"A Dorian line over a steady drone, like a water organ in a theatre.",
+z:"Alexander’s conquests, and then Rome, dissolved the small city-state into vast empires. The citizen became a subject, and philosophy turned inward and practical: Stoics, Epicureans and Sceptics offered schools of life, therapies for anxiety. Alexandria’s Library and Museum made knowledge an institution, while Buddhism and later Christianity travelled the empires’ roads.",
+b:"Alexandria fused the strands into one building: Euclid and Eratosthenes worked beside poets and grammarians. Engineering became wonder rather than industry: Ctesibius’s water organ and Hero’s steam toy were made for temples and theatres, not factories. Lucretius set atomic physics in Latin verse, and Ptolemy wrote a Harmonics beside his Almagest, treating musical scales and planetary motion as one mathematical problem.",
+k:[.1,.3,-.3,-.6]},
+{id:"faith",n:"Faith & Reason",s:"Faith & Reason",y:"400–1300",h:"#8aa2ff",
+q:"Faith seeking understanding.",c:"Anselm of Canterbury, Proslogion",
+ask:"How can revealed faith and Greek reason be reconciled?",met:"The world as a book written by God, to be read in scripture and in nature.",snd:"Organum: a slow Dorian chant doubled at the fifth.",
+z:"After Rome fell in the West, monasteries kept literacy alive while Baghdad, Córdoba and Cairo became the world’s intellectual capitals. Muslim, Jewish and Christian thinkers faced the same problem: Aristotle’s reasoning seemed true, scripture was revealed, and the two had to fit. Translation was the great engine: Greek into Arabic at Baghdad’s House of Wisdom, then Arabic into Latin at Toledo.",
+b:"Thanks largely to Boethius, music was counted among the mathematical arts of the quadrivium, beside arithmetic, geometry and astronomy. Gothic cathedrals applied geometry to turn walls into coloured light, which Abbot Suger described as a path from the material to the divine. Guido’s staff made music into data that could be stored and sent, and Ibn al-Haytham’s optics, written in Cairo, explained the light those windows filtered.",
+k:[-.8,-.7,-.8,-.5]},
+{id:"renaissance",n:"Renaissance & Humanism",s:"Renaissance",y:"1300–1600",h:"#e89c5c",
+q:"We have made you neither of heaven nor of earth … so that you may fashion yourself in whatever form you prefer.",c:"Pico della Mirandola, Oration on the Dignity of Man (1486)",
+ask:"What can a human being become?",met:"The window: the world seen in perspective from one human eye.",snd:"Modal triads in imitation, one voice answering another.",
+z:"The Black Death killed perhaps a third of Europe, and the survivors turned hungrily to antiquity. Humanists hunted manuscripts in monastery libraries, Greek scholars arrived from Byzantium, and the printing press multiplied everything. Perspective put one viewer at the centre of the picture just as Copernicus moved the Earth from the centre of the cosmos; the Reformation split Christendom and voyages widened the map.",
+b:"The workshop was the laboratory. Brunelleschi’s perspective was applied optics; Leonardo dissected corpses to paint muscle and drew water as turbulence; Dürer wrote treatises on measurement. Vesalius’s anatomy and Copernicus’s heliocentrism were both printed in 1543, each illustrated by artists. Josquin’s counterpoint, voices passing one theme between them, has the order of a perspective grid: many lines, one vanishing point.",
+k:[-.2,.4,-.2,-.3]},
+{id:"scientific",n:"Scientific Revolution & Baroque",s:"Sci. Revolution",y:"1600–1700",h:"#e8665a",
+q:"Philosophy is written in this grand book, the universe … in the language of mathematics.",c:"Galileo, The Assayer (1623)",
+ask:"What can be known for certain, and by what method?",met:"The clock: a universe of matter in motion, wound by a divine clockmaker.",snd:"A descending lament bass under a harpsichord arpeggio.",
+z:"Religious war tore Europe apart and the old authorities lost their grip. Thinkers searched for a new foundation: Descartes in the certainty of the thinking self, Bacon in experiment, Hobbes in a sovereign. Telescopes and microscopes opened worlds no one had seen, and nature began to look like a vast machine that mathematics could read.",
+b:"Baroque art and the new science shared an obsession with motion and light. Galileo’s father Vincenzo was a musician who tested string tensions by experiment, and opera was born in the same Florentine circles from an attempt to revive Greek drama. Milton visited the aged Galileo and put his telescope into Paradise Lost. Vermeer and Leeuwenhoek were born in Delft in the same month of 1632: one painted light falling through windows, the other ground lenses to see inside a drop of water.",
+k:[-.1,.2,-.7,.4]},
+{id:"enlightenment",n:"The Enlightenment",s:"Enlightenment",y:"1700–1789",h:"#f2e2a8",
+q:"Sapere aude! Have courage to use your own understanding.",c:"Immanuel Kant, What Is Enlightenment? (1784)",
+ask:"Can reason reform society?",met:"Light: knowledge as illumination spreading outward.",snd:"An Alberti bass under a bright, balanced major melody.",
+z:"Coffee houses, salons, newspapers and the Encyclopédie created a public that argued. Newton’s success suggested reason could find the laws of society as it had the laws of motion. Tolerance, rights, markets and the separation of powers were proposed as the institutions of a rational world, and the age ended in revolutions in America and France.",
+b:"Rameau’s Treatise on Harmony (1722) presented music as a science grounded in natural law; Bach’s Well-Tempered Clavier, finished the same year, showed an engineered tuning could open all 24 keys. Diderot’s Encyclopédie gave plates of looms and forges the same dignity as philosophy. Herschel earned his living as a composer and organist before he found Uranus, and Franklin invented the glass armonica, for which Mozart later wrote.",
+k:[.7,.2,-.6,.3]},
+{id:"romantic",n:"Romanticism & Revolution",s:"Romantic",y:"1789–1870",h:"#86c3d8",
+q:"Nothing great in the world has been accomplished without passion.",c:"G. W. F. Hegel, Lectures on the Philosophy of History",
+ask:"What does it feel like to be alive in history?",met:"The organism and the storm: growth, struggle and the sublime.",snd:"Swelling minor harmony with chromatic longing.",
+z:"The French Revolution and Napoleon proved that history could be made, and factories proved the world could be remade. Romantics answered the Enlightenment’s clock with feeling, nature, nation and the sublime: the solitary genius, the storm at sea. This is the age that named the Zeitgeist. Herder helped bring the word into German, and Hegel taught that every age has its spirit and that philosophy is ‘its own time apprehended in thoughts’.",
+b:"Science and art traded images. Frankenstein grew from debates about galvanism; Goethe studied colour and the metamorphosis of plants; Turner painted steam trains dissolving into weather. Faraday filled empty space with invisible lines of force just as Wagner filled music with continuous, unresolved longing. Photography arrived in 1839, and painting began to look for what a camera could not catch. Ada Lovelace imagined the Analytical Engine composing music.",
+k:[-.1,.7,.5,-.4]},
+{id:"modern",n:"Modernism & Crisis",s:"Modernism",y:"1870–1945",h:"#ff7d55",
+q:"Things fall apart; the centre cannot hold.",c:"W. B. Yeats, The Second Coming (1919)",
+ask:"If God, the self and absolute space have all dissolved, what remains?",met:"The fragment: many viewpoints, no fixed centre.",snd:"Whole-tone scales and a tritone drone: harmony with no home key.",
+z:"Electricity, cars, cinema and the telephone accelerated life; then two world wars and the Holocaust shattered faith in progress. Nietzsche declared God dead, Freud found the self divided, and Einstein showed that time and space depend on the observer. Art answered by breaking forms: many viewpoints in one painting, many voices in one novel, music without a home key.",
+b:"This is when the strands mirrored each other most closely. Special relativity’s many frames (1905) and Cubism’s many viewpoints (1907) arrived two years apart. The fourth dimension, popularised by Abbott’s Flatland and Hinton’s hypercubes, fascinated Picasso’s circle and Duchamp. Schoenberg dissolved music’s tonal centre in 1908; three years later Rutherford found the solid atom mostly empty space. Heisenberg’s uncertainty and Woolf’s shifting points of view share 1927 and a suspicion of the single, fixed observer.",
+k:[.3,.6,.8,.5]},
+{id:"postwar",n:"Existentialism & the Atomic Age",s:"Postwar",y:"1945–1980",h:"#7fd6ff",
+q:"Man is condemned to be free.",c:"Jean-Paul Sartre, Existentialism Is a Humanism (1946)",
+ask:"How do we make meaning in an absurd world we can now destroy?",met:"The code and the bomb: information as the stuff of life, and the power to end it.",snd:"A minimalist pulse: one short pattern repeating against a slowly shifting copy of itself.",
+z:"Hiroshima made humanity capable of ending itself. Existentialists said meaning is not given but made; decolonisation, civil rights and feminism demanded that philosophy’s ‘universal man’ include everyone. Transistors, computers and the double helix revealed information as the stuff of machines and of life, and television showed the Earth rising over the Moon.",
+b:"Cybernetics, information theory and DNA made code the master metaphor, and art followed. Cage composed with chance operations from the I Ching; the minimalists wrote music as a process that runs like a program; Warhol called his studio the Factory. Gell-Mann took the word quark from Joyce. Kubrick’s 2001 opens with Strauss’s Zarathustra, after Nietzsche. Lorenz found chaos in weather equations, Mandelbrot found geometry in roughness, and physicists later measured fractal patterns in Pollock’s drips.",
+k:[.4,.6,.6,.6]},
+{id:"network",n:"The Network Age",s:"Network",y:"1980–today",h:"#e07bd0",
+q:"We are all chimeras, theorized and fabricated hybrids of machine and organism; in short, we are cyborgs.",c:"Donna Haraway, A Cyborg Manifesto (1985)",
+ask:"What is real, and what is human, when everything is connected and simulated?",met:"The network: no centre, only nodes and links.",snd:"Pentatonic arpeggios on a synthetic, sequenced voice.",
+z:"The personal computer, the Web, the smartphone and now artificial intelligence have rewired attention, work and politics. Grand narratives fragmented into feeds, and identity became something curated. Climate change made the planet itself a political actor. Philosophy returns to its oldest questions with new urgency: what is a mind, what is a person, what is true, and who decides?",
+b:"Sampling made all of recorded music raw material, as the Web made all knowledge a click away. Genomics and machine learning turned biology and language into data to be read and written. Baudrillard’s simulacra became The Matrix, and Gibson’s ‘cyberspace’ arrived before the Web did. Telescopes now see the first galaxies and hear spacetime ring, while chips designed to render games train the models that write and paint. Chemists named the C60 molecule after an architect.",
+k:[.3,.5,.9,.9]}];
+const AX=[["Faith","Reason"],["Cosmos","Self"],["Order","Flux"],["Nature","Machine"]];
+
+/* ---------- the figures: id, name, short, year, dates, lane (m/a/s), field, discipline, idea, echo ---------- */
+const RAW=[
+["thales","Thales of Miletus","Thales",-585,"c. 624–546 BCE","m","Natural philosophy","","Asked what the world is made of and answered without gods: water. Said to have predicted the eclipse of 585 BCE."],
+["pythag","Pythagoras","Pythagoras",-530,"c. 570–495 BCE","m","Number & harmony","","All is number. The octave, fifth and fourth are the ratios 2:1, 3:2 and 4:3, so music, mathematics and the cosmos share one order."],
+["laozi","Laozi","Laozi",-510,"trad. 6th c. BCE","m","Daoism","","The Dao that can be spoken is not the eternal Dao. Yield like water; act through non-action (wu wei)."],
+["confucius","Confucius","Confucius",-500,"551–479 BCE","m","Ethics & ritual","","Society is healed by cultivated people: humaneness (ren), ritual propriety (li) and the rectifying of names."],
+["heraclitus","Heraclitus","Heraclitus",-495,"c. 535–475 BCE","m","Flux","","You cannot step into the same river twice: the world is ceaseless change held together by logos."],
+["buddha","Siddhartha Gautama","The Buddha",-470,"c. 5th c. BCE","m","Buddhism","","Suffering arises from craving; all things are impermanent and without a fixed self. The Middle Way ends it."],
+["parmenides","Parmenides","Parmenides",-475,"c. 515–450 BCE","m","Being","","Change is illusion: what is, is one and unchanging. The founding challenge to Heraclitus."],
+["socrates","Socrates","Socrates",-420,"470–399 BCE","m","Ethics & method","","Wrote nothing and questioned everyone. Wisdom begins in knowing that you do not know. Executed by Athens."],
+["plato","Plato","Plato",-380,"c. 428–348 BCE","m","Forms","","Behind the shifting world lie perfect Forms; we are prisoners watching shadows on a cave wall.","dims"],
+["aristotle","Aristotle","Aristotle",-340,"384–322 BCE","m","Logic & nature","","Invented formal logic, classified living things, and asked of each thing what it is for: its final cause."],
+["empedocles","Empedocles","Empedocles",-450,"c. 494–434 BCE","s","Elements","che","Four roots, earth, water, air and fire, mixed by Love and parted by Strife. The elements for two thousand years.","elements"],
+["democritus","Democritus","Democritus",-420,"c. 460–370 BCE","s","Atoms","phy","Only atoms and void: the world is built of tiny, uncuttable (atomos) particles in endless motion.","quantum"],
+["hippocrates","Hippocrates","Hippocrates",-410,"c. 460–370 BCE","s","Medicine","bio","Disease has natural causes, not divine ones. Observe, record, and do no harm."],
+["homer","Homer","Homer",-750,"c. 8th c. BCE","a","Epic poetry","","The Iliad and the Odyssey: the shared memory of the Greek world and the template for every journey home."],
+["shijing","The Book of Songs (Shijing)","Book of Songs",-620,"c. 1000–600 BCE","a","Poetry & music","","China’s oldest anthology of sung poetry, said to be edited by Confucius: music and verse as moral education."],
+["sappho","Sappho","Sappho",-600,"c. 630–570 BCE","a","Lyric poetry","","The lyric ‘I’: personal desire and loss, sung to the lyre. Plato is said to have called her the tenth Muse."],
+["tragedy","Greek tragedy","Tragedy",-458,"Aeschylus, Sophocles, Euripides","a","Theatre","","The city watches itself suffer: fate, law and hubris staged at the festival of Dionysus. The Oresteia, 458 BCE."],
+["polykleitos","Polykleitos","Polykleitos",-445,"5th c. BCE","a","Sculpture","","His Canon fixed the ideal human body in ratios, in bronze and in a treatise now lost."],
+["parthenon","The Parthenon","Parthenon",-432,"447–432 BCE","a","Architecture","","Proportion as ethics in marble. Its columns swell slightly (entasis) so they look straight to the eye."],
+
+["epicurus","Epicurus","Epicurus",-300,"341–270 BCE","m","Pleasure & atoms","","Death is nothing to us. A quiet life of friendship, free from fear, built on Democritus’s atoms."],
+["zeno","Zeno of Citium","Zeno",-290,"c. 334–262 BCE","m","Stoicism","","Founded the Stoa: live according to nature and reason; virtue is the only good."],
+["seneca","Seneca","Seneca",55,"c. 4 BCE–65 CE","m","Stoicism","","Letters on how to live and die well, written by a statesman serving Nero, who ordered his death."],
+["epictetus","Epictetus","Epictetus",108,"c. 50–135","m","Stoicism","","A freed slave who taught that some things are up to us and most are not: master the first."],
+["marcus","Marcus Aurelius","Marcus Aurelius",172,"121–180","m","Stoicism","","An emperor writing private notes to himself on campaign: the Meditations, philosophy as daily practice."],
+["nagarjuna","Nagarjuna","Nagarjuna",200,"c. 150–250","m","Madhyamaka Buddhism","","Emptiness: nothing exists by itself; everything arises in dependence on everything else."],
+["plotinus","Plotinus","Plotinus",255,"c. 204–270","m","Neoplatonism","","All things flow from the One and long to return to it. The bridge from Plato to Christian and Islamic mysticism."],
+["euclid","Euclid","Euclid",-295,"fl. c. 300 BCE","s","Geometry","mat","The Elements: geometry derived from five postulates, used as a textbook for over two thousand years.","dims"],
+["archimedes","Archimedes","Archimedes",-250,"c. 287–212 BCE","s","Mechanics","phy","The lever, buoyancy, and π squeezed between polygons: calculus in embryo."],
+["aristarchus","Aristarchus of Samos","Aristarchus",-270,"c. 310–230 BCE","s","Astronomy","ast","Put the Sun, not the Earth, at the centre, about 1,800 years before Copernicus.","unfolding"],
+["eratosthenes","Eratosthenes","Eratosthenes",-240,"c. 276–194 BCE","s","Geography","ast","Measured the Earth’s circumference from noon shadows at Syene and Alexandria, close to the true figure."],
+["antikythera","The Antikythera mechanism","Antikythera",-100,"c. 2nd–1st c. BCE","s","Technology","tec","A bronze geared calculator that predicted eclipses. Nothing as intricate survives for a thousand years."],
+["hero","Hero of Alexandria","Hero",60,"c. 10–70","s","Engineering","tec","Described a steam turbine (the aeolipile), a coin-operated dispenser and a programmable cart. Wonder, not industry."],
+["ptolemy","Claudius Ptolemy","Ptolemy",150,"c. 100–170","s","Astronomy","ast","The Almagest: an Earth-centred cosmos of epicycles, accurate enough to rule for 1,400 years.","unfolding"],
+["galen","Galen","Galen",175,"129–c. 216","s","Medicine","bio","Anatomy from dissecting animals, and the four humours. The authority in medicine until Vesalius."],
+["hypatia","Hypatia","Hypatia",395,"c. 360–415","s","Mathematics","mat","Taught mathematics, astronomy and Neoplatonism in Alexandria; killed by a Christian mob in 415."],
+["hydraulis","The hydraulis","Water organ",-250,"Ctesibius, 3rd c. BCE","a","Music technology","","A water-powered organ, ancestor of every pipe organ: engineering becomes an instrument."],
+["virgil","Virgil","Virgil",-19,"70–19 BCE","a","Epic poetry","","The Aeneid: Rome’s founding myth, and later Dante’s guide through Hell."],
+["lucretius","Lucretius","Lucretius",-55,"c. 99–55 BCE","a","Poetry & atoms","","On the Nature of Things: Epicurean atomism in Latin verse. Lost, rediscovered in 1417, it fed the Renaissance.","quantum"],
+["laocoon","Laocoön and His Sons","Laocoön",-40,"c. 1st c. BCE","a","Sculpture","","Hellenistic agony in marble. Its unearthing in Rome in 1506 electrified Michelangelo."],
+["ovid","Ovid","Ovid",8,"43 BCE–17 CE","a","Poetry","","Metamorphoses: everything changes form. The sourcebook for centuries of painters and composers."],
+["pantheon","The Pantheon","Pantheon",125,"c. 113–125","a","Architecture","","An unreinforced concrete dome open to the sky through its oculus, still the largest of its kind."],
+
+["augustine","Augustine of Hippo","Augustine",413,"354–430","m","Theology","","Confessions invented the inward autobiography; City of God answered Rome’s fall with an eternal city."],
+["boethius","Boethius","Boethius",524,"c. 477–524","m","Philosophy & music","","Awaiting execution, wrote The Consolation of Philosophy; his De institutione musica carried Greek music theory into the Middle Ages."],
+["shankara","Adi Shankara","Shankara",800,"c. 8th c.","m","Advaita Vedanta","","Non-dualism: the self (atman) and ultimate reality (brahman) are one; the many is appearance."],
+["kindi","Al-Kindi","Al-Kindi",850,"c. 801–873","m","Falsafa","","‘The philosopher of the Arabs’: truth is welcome from whatever source, even foreign ones. Also wrote on music."],
+["farabi","Al-Farabi","Al-Farabi",930,"c. 870–950","m","Political philosophy","","The ‘Second Teacher’ after Aristotle, and author of the Great Book of Music."],
+["avicenna","Ibn Sina (Avicenna)","Ibn Sina",1020,"980–1037","m","Metaphysics & medicine","","The Floating Man thought experiment; his Canon of Medicine was taught in Europe into the 1600s."],
+["anselm","Anselm of Canterbury","Anselm",1078,"1033–1109","m","Scholasticism","","Faith seeking understanding, and the ontological argument: God as that than which nothing greater can be conceived."],
+["ghazali","Al-Ghazali","Al-Ghazali",1095,"1058–1111","m","Theology","","The Incoherence of the Philosophers: cause and effect are God’s custom, not necessity."],
+["zhuxi","Zhu Xi","Zhu Xi",1175,"1130–1200","m","Neo-Confucianism","","Unified principle (li) and vital energy (qi); his commentaries set China’s civil examinations for six centuries."],
+["averroes","Ibn Rushd (Averroes)","Ibn Rushd",1180,"1126–1198","m","Aristotelianism","","‘The Commentator’: defended philosophy against al-Ghazali and carried Aristotle into Latin Europe."],
+["maimonides","Maimonides","Maimonides",1190,"1138–1204","m","Jewish philosophy","","The Guide for the Perplexed: reconciling Torah with Aristotle."],
+["aquinas","Thomas Aquinas","Aquinas",1270,"1225–1274","m","Scholasticism","","Summa Theologiae: Aristotle baptised. Five ways to God, and natural law reached by reason."],
+["brahmagupta","Brahmagupta","Brahmagupta",628,"c. 598–668","s","Mathematics","mat","The first written rules for calculating with zero and negative numbers (628)."],
+["jabir","Jabir ibn Hayyan","Jabir",790,"8th–9th c. (attributed)","s","Alchemy","che","The alchemical corpus under his name systematised distillation and crystallisation: laboratory chemistry begins here.","elements"],
+["khwarizmi","Al-Khwarizmi","Al-Khwarizmi",820,"c. 780–850","s","Algebra","mat","At Baghdad’s House of Wisdom: al-jabr gives us algebra, and his name gives us algorithm."],
+["alhazen","Ibn al-Haytham (Alhazen)","Ibn al-Haytham",1015,"c. 965–1040","s","Optics","phy","Book of Optics: light enters the eye, and claims are tested by controlled experiment."],
+["biruni","Al-Biruni","Al-Biruni",1030,"973–c. 1050","s","Geodesy","ast","Measured the Earth’s radius from the dip of the horizon seen from a mountain; wrote a great study of India."],
+["bisheng","Bi Sheng","Bi Sheng",1045,"c. 990–1051","s","Printing","tec","Movable type in fired clay, four centuries before Gutenberg."],
+["shenkuo","Shen Kuo","Shen Kuo",1088,"1031–1095","s","Polymath","tec","Dream Pool Essays (1088): the first description of the magnetic compass needle and of true north."],
+["fibonacci","Fibonacci","Fibonacci",1202,"c. 1170–1250","s","Mathematics","mat","Liber Abaci (1202) brings Hindu-Arabic numerals to Europe, with a rabbit puzzle whose sequence spirals through nature."],
+["hagia","Hagia Sophia","Hagia Sophia",537,"532–537","a","Architecture","","A dome that seems to hang from heaven on a ring of light."],
+["chant","Gregorian chant","Plainchant",780,"c. 8th–9th c.","a","Music","","Monophonic Latin plainchant, unified under the Carolingians: one melody, one breath, one faith."],
+["kells","The Book of Kells","Book of Kells",800,"c. 800","a","Illuminated manuscript","","Gospels illuminated with knotwork so dense that looking becomes meditation."],
+["guido","Guido of Arezzo","Guido",1025,"c. 991–1033","a","Music theory","","The staff and ut–re–mi solmisation: music could be written down and sight-read."],
+["hildegard","Hildegard of Bingen","Hildegard",1150,"1098–1179","a","Music & visions","","Abbess, composer, naturalist and visionary; one of the first composers known to us by name."],
+["perotin","Léonin & Pérotin","Notre-Dame school",1195,"fl. c. 1150–1200","a","Polyphony","","Notre-Dame organum: several independent voices at once. Western harmony begins here."],
+["chartres","Chartres Cathedral","Chartres",1220,"rebuilt 1194–1220","a","Gothic architecture","","Pointed arches and flying buttresses dissolve walls into stained glass: light as theology."],
+["rumi","Rumi","Rumi",1260,"1207–1273","a","Poetry","","Persian mystic poet of the Masnavi; love as the force that turns the spheres."],
+
+["dante","Dante Alighieri","Dante",1310,"1265–1321","a","Poetry","","The Divine Comedy: a journey through the medieval cosmos, written in Tuscan rather than Latin."],
+["giotto","Giotto","Giotto",1305,"c. 1267–1337","a","Painting","","The Scrovegni Chapel: solid bodies and real grief. Painting turns from icon to drama."],
+["petrarch","Petrarch","Petrarch",1340,"1304–1374","m","Humanism","","Father of humanism: recovered Cicero’s letters and climbed Mont Ventoux for the view, Augustine in his pocket."],
+["khaldun","Ibn Khaldun","Ibn Khaldun",1377,"1332–1406","m","History & society","","Muqaddimah: dynasties rise and fall with group solidarity (asabiyya). A founder of sociology."],
+["christine","Christine de Pizan","Christine de Pizan",1405,"1364–c. 1430","m","Proto-feminism","","The Book of the City of Ladies (1405): a city built from women’s achievements to answer misogynist authorities."],
+["pico","Pico della Mirandola","Pico",1486,"1463–1494","m","Humanism","","Oration on the Dignity of Man: humans have no fixed place in creation and can shape themselves."],
+["wang","Wang Yangming","Wang Yangming",1508,"1472–1529","m","Neo-Confucianism","","Knowledge and action are one; the moral mind is already within. Enlightened in exile at Longchang, 1508."],
+["erasmus","Erasmus","Erasmus",1511,"1466–1536","m","Christian humanism","","In Praise of Folly mocked the Church’s corruption; his Greek New Testament (1516) fed the Reformation."],
+["machiavelli","Niccolò Machiavelli","Machiavelli",1513,"1469–1527","m","Political realism","","The Prince: power described as it is, not as it ought to be."],
+["montaigne","Michel de Montaigne","Montaigne",1580,"1533–1592","m","Scepticism","","Que sais-je? What do I know? He invented the essay: the self as a subject for honest trial."],
+["bruno","Giordano Bruno","Bruno",1584,"1548–1600","m","Cosmology","","An infinite universe of countless suns and worlds. Burned in Rome in 1600.","unfolding"],
+["brunelleschi","Filippo Brunelleschi","Brunelleschi",1420,"1377–1446","a","Architecture & perspective","","Demonstrated linear perspective with a mirror and a painted panel, then raised Florence’s dome without centring."],
+["josquin","Josquin des Prez","Josquin",1500,"c. 1450–1521","a","Music","","Imitative polyphony, one theme passed between voices. Luther called him master of the notes."],
+["leonardo","Leonardo da Vinci","Leonardo",1503,"1452–1519","a","Art & science","","Painter, anatomist, engineer: notebooks where art and science were one inquiry."],
+["raphael","Raphael","Raphael",1510,"1483–1520","a","Painting","","The School of Athens: Plato points up, Aristotle points out. The Renaissance paints its ancestors."],
+["michelangelo","Michelangelo","Michelangelo",1512,"1475–1564","a","Sculpture & painting","","David and the Sistine ceiling: the human body as the image of the divine."],
+["durer","Albrecht Dürer","Dürer",1514,"1471–1528","a","Printmaking","","Melencolia I (1514): a magic square, a strange polyhedron and a brooding angel. Prints make images reproducible.","dims"],
+["palestrina","Palestrina","Palestrina",1567,"c. 1525–1594","a","Music","","Pure, clear counterpoint for the Counter-Reformation; the model taught to composers for centuries."],
+["shakespeare","William Shakespeare","Shakespeare",1599,"1564–1616","a","Theatre","","The Globe opens in 1599 and Hamlet follows: the self thinking aloud. ‘What a piece of work is a man.’"],
+["gutenberg","Johannes Gutenberg","Gutenberg",1450,"c. 1400–1468","s","Printing press","tec","Movable-type printing (c. 1450): ideas could multiply faster than they could be suppressed."],
+["paracelsus","Paracelsus","Paracelsus",1530,"1493–1541","s","Medicine & chemistry","che","The dose makes the poison. He turned alchemy from gold-making towards medicine.","elements"],
+["copernicus","Nicolaus Copernicus","Copernicus",1543,"1473–1543","s","Astronomy","ast","On the Revolutions (1543): the Earth moves around the Sun.","unfolding"],
+["vesalius","Andreas Vesalius","Vesalius",1543,"1514–1564","s","Anatomy","bio","On the Fabric of the Human Body (1543): dissection corrects Galen."],
+["tycho","Tycho Brahe","Tycho",1572,"1546–1601","s","Astronomy","ast","His 1572 supernova broke the heavens’ changelessness; his naked-eye records would feed Kepler.","unfolding"],
+
+["bacon","Francis Bacon","Bacon",1620,"1561–1626","m","Empiricism","","Novum Organum (1620): knowledge is power, won by induction from experiment rather than authority."],
+["descartes","René Descartes","Descartes",1637,"1596–1650","m","Rationalism","","Cogito, ergo sum. Doubt everything until one certainty remains. His coordinates turned geometry into algebra.","dims"],
+["hobbes","Thomas Hobbes","Hobbes",1651,"1588–1679","m","Political philosophy","","Leviathan (1651): without a sovereign, life is ‘solitary, poor, nasty, brutish, and short’."],
+["pascal","Blaise Pascal","Pascal",1658,"1623–1662","m","Probability & faith","","Built a calculating machine, co-founded probability, and wagered on God. ‘The heart has its reasons.’"],
+["cavendish","Margaret Cavendish","Cavendish",1666,"1623–1673","m","Natural philosophy","","The Blazing World (1666), early science fiction, written while she argued with the Royal Society’s microscopists."],
+["spinoza","Baruch Spinoza","Spinoza",1677,"1632–1677","m","Monism","","Ethics, in geometric proofs: God or Nature, one substance. Freedom is understanding necessity."],
+["leibniz","G. W. Leibniz","Leibniz",1684,"1646–1716","m","Rationalism","","Calculus (independently of Newton), binary arithmetic, and monads: the best of all possible worlds."],
+["locke","John Locke","Locke",1689,"1632–1704","m","Empiricism & liberty","","The mind begins as a blank slate; government rests on consent and protects life, liberty and property."],
+["caravaggio","Caravaggio","Caravaggio",1601,"1571–1610","a","Painting","","Chiaroscuro: figures struck out of darkness by one raking light."],
+["cervantes","Miguel de Cervantes","Cervantes",1605,"1547–1616","a","The novel","","Don Quixote (1605): a man undone by books. The modern novel begins by doubting stories."],
+["monteverdi","Claudio Monteverdi","Monteverdi",1607,"1567–1643","a","Opera","","L’Orfeo (1607): music bends to express passion. The first great opera."],
+["rembrandt","Rembrandt","Rembrandt",1642,"1606–1669","a","Painting","","The Night Watch and unflinching self-portraits: inner life rendered in light."],
+["bernini","Gian Lorenzo Bernini","Bernini",1650,"1598–1680","a","Sculpture","","The Ecstasy of Saint Teresa: theatre, marble and hidden light fused into one Baroque spectacle."],
+["vermeer","Johannes Vermeer","Vermeer",1665,"1632–1675","a","Painting","","Girl with a Pearl Earring: quiet rooms where light falls through a window and stays."],
+["milton","John Milton","Milton",1667,"1608–1674","a","Poetry","","Paradise Lost (1667): to ‘justify the ways of God to men’, after a revolution failed."],
+["kepler","Johannes Kepler","Kepler",1609,"1571–1630","s","Astronomy","ast","Planets move in ellipses (1609); in Harmonices Mundi (1619) he wrote out their orbits as music.","unfolding"],
+["galileo","Galileo Galilei","Galileo",1610,"1564–1642","s","Physics & astronomy","phy","Turned a telescope on Jupiter’s moons (1610), put experiment above authority, and was tried in 1633."],
+["harvey","William Harvey","Harvey",1628,"1578–1657","s","Physiology","bio","The heart is a pump and the blood circulates (1628): the body as a hydraulic machine."],
+["huygens","Christiaan Huygens","Huygens",1656,"1629–1695","s","Physics","phy","The pendulum clock (1656), Saturn’s rings, and light as a wave."],
+["boyle","Robert Boyle","Boyle",1661,"1627–1691","s","Chemistry","che","The Sceptical Chymist (1661) and Boyle’s law: chemistry from experiment, not from the four elements.","elements"],
+["hooke","Robert Hooke","Hooke",1665,"1635–1703","s","Microscopy","bio","Micrographia (1665): a flea drawn the size of a page, and the word ‘cell’."],
+["leeuwenhoek","Antonie van Leeuwenhoek","Leeuwenhoek",1676,"1632–1723","s","Microbiology","bio","With handmade lenses he saw ‘animalcules’ (1676): a living world inside a drop of water."],
+["newton","Isaac Newton","Newton",1687,"1643–1727","s","Physics","phy","Principia (1687): one law of gravity for apples and moons. White light split into colours.","unfolding"],
+
+["montesquieu","Montesquieu","Montesquieu",1748,"1689–1755","m","Political philosophy","","The Spirit of the Laws (1748): divide power so that power checks power."],
+["hume","David Hume","Hume",1739,"1711–1776","m","Empiricism","","A Treatise of Human Nature (1739): causation is habit, and reason is the slave of the passions."],
+["diderot","Denis Diderot","Diderot",1751,"1713–1784","m","The Encyclopédie","","Co-edited the Encyclopédie (1751–72): all knowledge, the crafts included, for everyone."],
+["voltaire","Voltaire","Voltaire",1759,"1694–1778","m","Satire & tolerance","","Candide (1759) mocked ‘the best of all possible worlds’ after the Lisbon earthquake; he crusaded for tolerance."],
+["rousseau","Jean-Jacques Rousseau","Rousseau",1762,"1712–1778","m","Social contract","","‘Man is born free, and everywhere he is in chains’ (1762). Also a composer whose opera pleased the court."],
+["herder","J. G. Herder","Herder",1774,"1744–1803","m","Philosophy of history","","Every people and age has its own spirit. He helped bring the word Zeitgeist into German and sparked Sturm und Drang."],
+["smith","Adam Smith","Adam Smith",1776,"1723–1790","m","Political economy","","The Wealth of Nations (1776): the division of labour and the invisible hand."],
+["kant","Immanuel Kant","Kant",1781,"1724–1804","m","Critical philosophy","","Critique of Pure Reason (1781): space, time and cause are forms the mind brings to experience."],
+["defoe","Daniel Defoe","Defoe",1719,"c. 1660–1731","a","The novel","","Robinson Crusoe (1719): one man rebuilds civilisation alone on an island."],
+["bach","J. S. Bach","Bach",1722,"1685–1750","a","Music","","The Well-Tempered Clavier (1722) uses all 24 keys; The Art of Fugue is audible mathematics."],
+["hogarth","William Hogarth","Hogarth",1732,"1697–1764","a","Satirical prints","","A Harlot’s Progress (1732): moral stories as serial engravings for the urban public."],
+["handel","G. F. Handel","Handel",1742,"1685–1759","a","Music","","Messiah (1742): oratorio for a paying, concert-going public."],
+["haydn","Joseph Haydn","Haydn",1772,"1732–1809","a","Music","","Father of the symphony and the string quartet: music as rational conversation."],
+["mozart","W. A. Mozart","Mozart",1786,"1756–1791","a","Music","","The Marriage of Figaro (1786): a servant outwits a count, in perfect classical form."],
+["linnaeus","Carl Linnaeus","Linnaeus",1735,"1707–1778","s","Taxonomy","bio","Systema Naturae (1735): two-word names and nested ranks for every living thing."],
+["euler","Leonhard Euler","Euler",1736,"1707–1783","s","Mathematics","mat","The bridges of Königsberg (1736) found graph theory; e^iπ + 1 = 0 ties five constants together."],
+["emilie","Émilie du Châtelet","Du Châtelet",1745,"1706–1749","s","Physics","phy","Translated and annotated Newton’s Principia; argued that energy grows with the square of velocity."],
+["franklin","Benjamin Franklin","Franklin",1752,"1706–1790","s","Electricity","phy","The kite experiment (1752): lightning is electricity. Also invented the glass armonica."],
+["watt","James Watt","Watt",1769,"1736–1819","s","Steam engine","tec","The separate condenser (1769) makes steam efficient. The Industrial Revolution gets its engine."],
+["herschel","William Herschel","Herschel",1781,"1738–1822","s","Astronomy","ast","A composer and organist who found Uranus (1781), doubling the known solar system.","unfolding"],
+["lavoisier","Antoine Lavoisier","Lavoisier",1787,"1743–1794","s","Chemistry","che","Mass is conserved; oxygen replaces phlogiston; elements are named by experiment. Guillotined in 1794.","elements"],
+
+["wollstonecraft","Mary Wollstonecraft","Wollstonecraft",1792,"1759–1797","m","Feminism","","A Vindication of the Rights of Woman (1792): reason has no sex, so educate women as citizens."],
+["hegel","G. W. F. Hegel","Hegel",1807,"1770–1831","m","Idealism","","Phenomenology of Spirit (1807): history is Spirit (Geist) coming to know itself through conflict."],
+["schopenhauer","Arthur Schopenhauer","Schopenhauer",1818,"1788–1860","m","Pessimism","","The World as Will and Representation (1818): blind will drives all things, and music is its direct copy."],
+["emerson","Ralph Waldo Emerson","Emerson",1841,"1803–1882","m","Transcendentalism","","Self-Reliance (1841): trust thyself. With Thoreau, nature as moral teacher."],
+["kierkegaard","Søren Kierkegaard","Kierkegaard",1843,"1813–1855","m","Existentialism","","Either/Or (1843): truth is subjectivity, and faith is a leap, not a proof."],
+["marx","Karl Marx","Marx",1848,"1818–1883","m","Historical materialism","","The Communist Manifesto (1848), with Engels: history is class struggle, and material life shapes ideas."],
+["mill","John Stuart Mill","Mill",1859,"1806–1873","m","Liberalism","","On Liberty (1859), shaped with Harriet Taylor: power over anyone is justified only to prevent harm to others."],
+["wordsworth","William Wordsworth","Wordsworth",1798,"1770–1850","a","Poetry","","Lyrical Ballads (1798), with Coleridge: the language of ordinary people, and nature as revelation."],
+["goya","Francisco Goya","Goya",1799,"1746–1828","a","Painting & prints","","Los Caprichos (1799): ‘The sleep of reason produces monsters.’"],
+["beethoven","Ludwig van Beethoven","Beethoven",1804,"1770–1827","a","Music","","The Eroica (1804), first dedicated to Napoleon: the composer as hero. His greatest works were written deaf."],
+["goethe","J. W. von Goethe","Goethe",1808,"1749–1832","a","Poetry & science","","Faust (1808): endless striving. He also published a Theory of Colours (1810) against Newton."],
+["mshelley","Mary Shelley","Mary Shelley",1818,"1797–1851","a","The novel","","Frankenstein (1818): galvanism, ambition and the first great science-fiction warning."],
+["friedrich","Caspar David Friedrich","Friedrich",1817,"1774–1840","a","Painting","","Wanderer above the Sea of Fog: the lone self facing the sublime."],
+["turner","J. M. W. Turner","Turner",1844,"1775–1851","a","Painting","","Rain, Steam and Speed (1844): a train dissolving into weather; light as energy."],
+["wagner","Richard Wagner","Wagner",1865,"1813–1883","a","Music drama","","Tristan und Isolde (1865): the unresolved ‘Tristan chord’ loosens tonality’s grip."],
+["dostoevsky","Fyodor Dostoevsky","Dostoevsky",1866,"1821–1881","a","The novel","","Crime and Punishment (1866): a theory of the extraordinary man tested on a conscience."],
+["dalton","John Dalton","Dalton",1808,"1766–1844","s","Atomic theory","che","A New System of Chemical Philosophy (1808): each element has its own atom with its own weight.","elements"],
+["lyell","Charles Lyell","Lyell",1830,"1797–1875","s","Geology","bio","Principles of Geology (1830): slow forces over vast time. The deep past opens."],
+["faraday","Michael Faraday","Faraday",1831,"1791–1867","s","Electromagnetism","phy","Electromagnetic induction (1831): fields of force fill space, and the dynamo is born."],
+["daguerre","Louis Daguerre","Daguerre",1839,"1787–1851","s","Photography","tec","The daguerreotype (1839): light fixes its own image."],
+["lovelace","Ada Lovelace","Lovelace",1843,"1815–1852","s","Computing","tec","Notes on Babbage’s Analytical Engine (1843): the first published program, and a machine that might compose music."],
+["riemann","Bernhard Riemann","Riemann",1854,"1826–1866","s","Geometry","mat","On the hypotheses of geometry (1854): curved spaces of any number of dimensions.","dims"],
+["darwin","Charles Darwin","Darwin",1859,"1809–1882","s","Evolution","bio","On the Origin of Species (1859): natural selection, and all life as one branching tree."],
+["maxwell","James Clerk Maxwell","Maxwell",1865,"1831–1879","s","Electromagnetism","phy","His equations (1865) unify electricity, magnetism and light."],
+["kekule","August Kekulé","Kekulé",1865,"1829–1896","s","Organic chemistry","che","The ring structure of benzene (1865), which he later said came to him in a reverie of a snake biting its tail.","elements"],
+["mendel","Gregor Mendel","Mendel",1866,"1822–1884","s","Genetics","bio","Pea-plant experiments (1866): inheritance comes in discrete units. Ignored for 34 years."],
+["mendeleev","Dmitri Mendeleev","Mendeleev",1869,"1834–1907","s","Periodic table","che","The periodic table (1869), with gaps left for elements not yet found.","elements"],
+
+["nietzsche","Friedrich Nietzsche","Nietzsche",1882,"1844–1900","m","Revaluation of values","","The Gay Science (1882): God is dead. Create values; become who you are."],
+["james","William James","William James",1890,"1842–1910","m","Pragmatism & psychology","","Principles of Psychology (1890): the ‘stream of consciousness’; truth is what works in experience."],
+["freud","Sigmund Freud","Freud",1899,"1856–1939","m","Psychoanalysis","","The Interpretation of Dreams (1899): the unconscious shapes what the conscious self believes it chooses."],
+["dubois","W. E. B. Du Bois","Du Bois",1903,"1868–1963","m","Sociology & race","","The Souls of Black Folk (1903): double consciousness and the colour line, each chapter headed by a spiritual."],
+["bergson","Henri Bergson","Bergson",1907,"1859–1941","m","Process philosophy","","Creative Evolution (1907): lived time (durée) is not clock time; life is an élan, not a mechanism."],
+["russell","Bertrand Russell","Russell",1910,"1872–1970","m","Logic","","Principia Mathematica (1910–13), with Whitehead: an attempt to rebuild mathematics from pure logic."],
+["nishida","Kitaro Nishida","Nishida",1911,"1870–1945","m","Kyoto School","","An Inquiry into the Good (1911): pure experience before subject and object, joining Zen and Western thought."],
+["husserl","Edmund Husserl","Husserl",1913,"1859–1938","m","Phenomenology","","Back to the things themselves: describe experience exactly as it is given."],
+["wittgenstein","Ludwig Wittgenstein","Wittgenstein",1921,"1889–1951","m","Language","","Tractatus (1921): the limits of my language mean the limits of my world."],
+["heidegger","Martin Heidegger","Heidegger",1927,"1889–1976","m","Being","","Being and Time (1927): thrown into a world, we care, and face death. His Nazi membership still haunts the work."],
+["monet","Claude Monet","Monet",1872,"1840–1926","a","Painting","","Impression, Sunrise (1872) names a movement: paint the passing moment of light, not the object."],
+["abbott","Edwin Abbott","Flatland",1884,"1838–1926","a","Literature","","Flatland (1884): a Square meets a Sphere, and the fourth dimension enters the popular imagination.","dims"],
+["vangogh","Vincent van Gogh","Van Gogh",1889,"1853–1890","a","Painting","","The Starry Night (1889): the night sky as it is felt, in turbulent strokes."],
+["debussy","Claude Debussy","Debussy",1894,"1862–1918","a","Music","","Prélude à l’après-midi d’un faune (1894): whole-tone colour and floating harmony; music as atmosphere."],
+["picasso","Pablo Picasso","Picasso",1907,"1881–1973","a","Painting","","Les Demoiselles d’Avignon (1907) and Cubism: many viewpoints at once on one flat canvas.","dims"],
+["kandinsky","Wassily Kandinsky","Kandinsky",1911,"1866–1944","a","Abstraction","","Concerning the Spiritual in Art (1911): colours as musical tones, painting freed from the object."],
+["stravinsky","Igor Stravinsky","Stravinsky",1913,"1882–1971","a","Music","","The Rite of Spring (1913): rhythm as violence. The premiere ended in uproar."],
+["kafka","Franz Kafka","Kafka",1915,"1883–1924","a","Fiction","","The Metamorphosis (1915): a man wakes as vermin. Bureaucracy as nightmare."],
+["duchamp","Marcel Duchamp","Duchamp",1917,"1887–1968","a","Conceptual art","","Fountain (1917), a urinal signed ‘R. Mutt’: art is what the artist chooses to call art."],
+["yeats","W. B. Yeats","Yeats",1919,"1865–1939","a","Poetry","","The Second Coming (1919): ‘Things fall apart; the centre cannot hold.’"],
+["bauhaus","The Bauhaus","Bauhaus",1920,"1919–1933","a","Design","","Gropius’s school: art and industry united. Form follows function."],
+["schoenberg","Arnold Schoenberg","Schoenberg",1923,"1874–1951","a","Music","","Left tonality behind (1908), then the twelve-tone method (c. 1923): no note above another."],
+["joyce","James Joyce","Joyce",1922,"1882–1941","a","The novel","","Ulysses (1922): one Dublin day as Homer’s Odyssey, in stream of consciousness."],
+["woolf","Virginia Woolf","Woolf",1927,"1882–1941","a","The novel","","To the Lighthouse (1927); A Room of One’s Own (1929): consciousness as weather, and the material conditions of genius."],
+["metropolis","Metropolis","Metropolis",1926,"Fritz Lang, 1927","a","Cinema","","The machine city and the robot Maria: cinema imagines the technological future."],
+["armstrong","Louis Armstrong","Armstrong",1928,"1901–1971","a","Jazz","","West End Blues (1928): improvisation as composition; the soloist takes centre stage in American music."],
+["curie","Marie Curie","Curie",1898,"1867–1934","s","Radioactivity","che","Polonium and radium (1898): the atom is not indivisible. Nobel Prizes in physics and chemistry.","elements"],
+["planck","Max Planck","Planck",1900,"1858–1947","s","Quantum theory","phy","Energy comes in quanta (1900), a ‘desperate’ fix that began quantum physics.","quantum"],
+["einstein","Albert Einstein","Einstein",1905,"1879–1955","s","Relativity","phy","1905: light quanta, special relativity, E = mc². 1915: gravity is curved spacetime.","dims"],
+["haber","Fritz Haber","Haber",1909,"1868–1934","s","Chemistry","che","Fixing nitrogen from the air (1909): fertiliser that now feeds about half of humanity, and poison gas in the war.","elements"],
+["rutherford","Ernest Rutherford","Rutherford",1911,"1871–1937","s","Nuclear physics","phy","The gold-foil experiment (1911): the atom is mostly empty, with a tiny dense nucleus.","quantum"],
+["bohr","Niels Bohr","Bohr",1913,"1885–1962","s","Quantum theory","phy","Quantised orbits (1913), later complementarity: light is wave or particle depending on how you ask.","quantum"],
+["noether","Emmy Noether","Noether",1918,"1882–1935","s","Mathematics","mat","Noether’s theorem (1918): every symmetry of nature implies a conserved quantity.","quantum"],
+["heisenberg","Werner Heisenberg","Heisenberg",1927,"1901–1976","s","Quantum mechanics","phy","The uncertainty principle (1927): position and momentum cannot both be known exactly.","quantum"],
+["fleming","Alexander Fleming","Fleming",1928,"1881–1955","s","Medicine","bio","Penicillin (1928): a mould kills bacteria, and antibiotics follow."],
+["hubble","Edwin Hubble","Hubble",1929,"1889–1953","s","Cosmology","ast","Galaxies beyond our own (1924), all receding (1929): the universe is expanding.","unfolding"],
+["godel","Kurt Gödel","Gödel",1931,"1906–1978","s","Logic","mat","Incompleteness (1931): any consistent system rich enough for arithmetic has truths it cannot prove."],
+["turing","Alan Turing","Turing",1936,"1912–1954","s","Computation","tec","On Computable Numbers (1936): the universal machine. Later broke Enigma and asked whether machines can think."],
+["pauling","Linus Pauling","Pauling",1939,"1901–1994","s","Chemical bonding","che","The Nature of the Chemical Bond (1939): quantum mechanics explains why atoms hold together.","elements"],
+
+["sartre","Jean-Paul Sartre","Sartre",1946,"1905–1980","m","Existentialism","","Existence precedes essence: no human nature fixes us; we are condemned to be free."],
+["camus","Albert Camus","Camus",1947,"1913–1960","m","The absurd","","The Plague (1947), after The Myth of Sisyphus: the absurd must be lived, not escaped."],
+["beauvoir","Simone de Beauvoir","Beauvoir",1949,"1908–1986","m","Existential feminism","","The Second Sex (1949): ‘One is not born, but rather becomes, a woman.’"],
+["arendt","Hannah Arendt","Arendt",1951,"1906–1975","m","Political theory","","The Origins of Totalitarianism (1951); later, ‘the banality of evil’ (1963)."],
+["popper","Karl Popper","Popper",1959,"1902–1994","m","Philosophy of science","","Science advances by bold conjectures and refutations; a theory nothing could falsify is not science."],
+["fanon","Frantz Fanon","Fanon",1961,"1925–1961","m","Decolonisation","","The Wretched of the Earth (1961): colonialism wounds the mind as well as the land."],
+["kuhn","Thomas Kuhn","Kuhn",1962,"1922–1996","m","Philosophy of science","","The Structure of Scientific Revolutions (1962): science leaps by paradigm shifts. He gave the age a phrase."],
+["derrida","Jacques Derrida","Derrida",1967,"1930–2004","m","Deconstruction","","Of Grammatology (1967): meaning is always deferred, and texts undo their own oppositions."],
+["rawls","John Rawls","Rawls",1971,"1921–2002","m","Justice","","A Theory of Justice (1971): choose society’s rules from behind a veil of ignorance."],
+["foucault","Michel Foucault","Foucault",1975,"1926–1984","m","Power & knowledge","","Discipline and Punish (1975): prison, school and clinic teach us to watch ourselves."],
+["lyotard","Jean-François Lyotard","Lyotard",1979,"1924–1998","m","Postmodernism","","The Postmodern Condition (1979): incredulity towards grand narratives."],
+["pollock","Jackson Pollock","Pollock",1950,"1912–1956","a","Abstract expressionism","","Drip paintings (1947–50): the act of painting as the subject. Physicists later measured fractal patterns in them.","mandel"],
+["cage","John Cage","Cage",1952,"1912–1992","a","Music","","4′33″ (1952): a pianist sits silent and the music is the room. Chance as composer."],
+["beckett","Samuel Beckett","Beckett",1953,"1906–1989","a","Theatre","","Waiting for Godot (1953): two men wait for someone who never comes. The absurd on stage."],
+["achebe","Chinua Achebe","Achebe",1958,"1930–2013","a","The novel","","Things Fall Apart (1958), titled from Yeats: colonialism told from the side of the colonised."],
+["miles","Miles Davis","Miles Davis",1959,"1926–1991","a","Jazz","","Kind of Blue (1959): modal jazz, freedom within scales. The best-selling jazz record."],
+["warhol","Andy Warhol","Warhol",1962,"1928–1987","a","Pop art","","Campbell’s Soup Cans (1962): mass production as art, and art as mass production."],
+["reich","Steve Reich","Reich",1965,"b. 1936","a","Minimalism","","It’s Gonna Rain (1965): two tape loops drift out of phase. Process made audible."],
+["beatles","The Beatles","The Beatles",1967,"1960–1970","a","Popular music","","Sgt. Pepper (1967): the studio as instrument; youth becomes a culture."],
+["kubrick","2001: A Space Odyssey","2001",1968,"Stanley Kubrick, 1968","a","Cinema","","Opens to Strauss’s Also sprach Zarathustra, after Nietzsche: the ape, the machine and the star child.","unfolding"],
+["transistor","The transistor","Transistor",1947,"Bardeen, Brattain, Shockley","s","Electronics","tec","A switch with no moving parts (1947). Every computer since is built from billions of them."],
+["shannon","Claude Shannon","Shannon",1948,"1916–2001","s","Information theory","tec","A Mathematical Theory of Communication (1948): information measured in bits."],
+["millerurey","Miller–Urey experiment","Miller–Urey",1952,"1952–53","s","Origin of life","che","Sparks through a flask of simple gases make amino acids: life’s chemistry from a primordial soup.","elements"],
+["dna","The double helix","DNA",1953,"Franklin, Watson, Crick","s","Molecular biology","bio","Rosalind Franklin’s Photo 51 and Watson and Crick’s model: DNA as a double helix, and life as code."],
+["sputnik","Sputnik 1","Sputnik",1957,"4 October 1957","s","Spaceflight","tec","The first artificial satellite. The Space Age, and its Cold War race, begin."],
+["lorenz","Edward Lorenz","Lorenz",1963,"1917–2008","s","Chaos theory","mat","Deterministic Nonperiodic Flow (1963): simple equations, unpredictable weather. The butterfly effect.","mandel"],
+["gellmann","Murray Gell-Mann","Gell-Mann",1964,"1929–2019","s","Particle physics","phy","Quarks (1964), named from Joyce’s Finnegans Wake: ‘Three quarks for Muster Mark!’","quantum"],
+["cmb","Cosmic microwave background","Big Bang afterglow",1965,"Penzias & Wilson, 1965","s","Cosmology","ast","A faint microwave hiss from every direction: the afterglow of the Big Bang.","unfolding"],
+["apollo","Apollo 8 & 11","Apollo",1969,"1968–69","s","Spaceflight","ast","Earthrise (1968), then footsteps on the Moon (1969): the camera turns back on us.","unfolding"],
+["mandelbrot","Benoit Mandelbrot","Mandelbrot",1975,"1924–2010","s","Fractal geometry","mat","Coined ‘fractal’ (1975): coastlines and clouds have a geometry of roughness. His set was first drawn by computer around 1980.","mandel"],
+
+["baudrillard","Jean Baudrillard","Baudrillard",1981,"1929–2007","m","Simulation","","Simulacra and Simulation (1981): the copy without an original; the map precedes the territory."],
+["habermas","Jürgen Habermas","Habermas",1983,"b. 1929","m","Critical theory","","The Theory of Communicative Action (1981): reason lives in dialogue aimed at mutual understanding."],
+["haraway","Donna Haraway","Haraway",1985,"b. 1944","m","Posthumanism","","A Cyborg Manifesto (1985): the borders between human, animal and machine are already breached."],
+["chalmers","David Chalmers","Chalmers",1995,"b. 1966","m","Philosophy of mind","","The hard problem of consciousness (1995): why does any physical processing feel like something?"],
+["nussbaum","Martha Nussbaum","Nussbaum",2000,"b. 1947","m","Capabilities","","Women and Human Development (2000): judge justice by what each person is actually able to do and be."],
+["bostrom","Nick Bostrom","Bostrom",2003,"b. 1973","m","Simulation & risk","","Are You Living in a Computer Simulation? (2003); later, superintelligence and existential risk."],
+["han","Byung-Chul Han","Byung-Chul Han",2010,"b. 1959","m","Cultural critique","","The Burnout Society (2010): we no longer obey a master; we exploit ourselves and call it freedom."],
+["hiphop","Hip hop","Hip hop",1982,"Grandmaster Flash, The Message","a","Music","","Turntables, breakbeats and sampling remake recorded history into the present tense."],
+["gibson","William Gibson","Neuromancer",1984,"b. 1948","a","Fiction","","Neuromancer (1984) made ‘cyberspace’ a household idea before the Web existed."],
+["techno","Detroit techno","Techno",1988,"Atkins, May, Saunderson","a","Electronic music","","Futurism from drum machines in a post-industrial city."],
+["radiohead","OK Computer","OK Computer",1997,"Radiohead, 1997","a","Popular music","","Alienation set to guitars and machines on the eve of the networked millennium."],
+["matrix","The Matrix","The Matrix",1999,"the Wachowskis","a","Cinema","","A hollowed-out copy of Simulacra and Simulation appears on screen: Baudrillard as blockbuster."],
+["bjork","Biophilia","Biophilia",2011,"Björk, 2011","a","Music & apps","","An album released as touchscreen apps, each song a lesson in crystals, DNA, viruses or the Moon."],
+["minecraft","Minecraft","Minecraft",2011,"2009–2011","a","Video games","","A world made of blocks and built by its players: play as making, at planetary scale."],
+["fullerene","Buckminsterfullerene (C60)","C60",1985,"Kroto, Curl, Smalley","s","Chemistry","che","A football of 60 carbon atoms (1985), named after the architect of geodesic domes.","elements"],
+["web","Tim Berners-Lee","World Wide Web",1989,"b. 1955","s","Technology","tec","Proposed the Web at CERN (1989): hypertext for everyone, given away free."],
+["genome","Human Genome Project","Human genome",2003,"1990–2003","s","Genomics","bio","The human genome read (2003): about 20,000 genes, far fewer than expected."],
+["crispr","CRISPR-Cas9","CRISPR",2012,"Doudna & Charpentier","s","Gene editing","bio","A programmable editor for DNA (2012)."],
+["deeplearning","Deep learning","Deep learning",2014,"AlexNet 2012, Transformer 2017","s","Artificial intelligence","tec","Neural networks trained on vast data learn to see (2012) and, after the Transformer (2017), to write."],
+["higgs","The Higgs boson","Higgs boson",2012,"CERN, 2012","s","Particle physics","phy","Found at the Large Hadron Collider (2012), 48 years after its prediction: the field that gives particles mass.","quantum"],
+["ligo","LIGO","Gravitational waves",2015,"September 2015","s","Astronomy","ast","Two black holes merge and spacetime rings, as Einstein predicted a century before.","unfolding"],
+["eht","Event Horizon Telescope","Black hole image",2019,"2019","s","Astronomy","ast","The shadow of the black hole M87*, seen by a telescope the size of the Earth.","unfolding"],
+["alphafold","AlphaFold","AlphaFold",2020,"2020","s","Biology & AI","bio","Predicts a protein’s shape from its sequence, cracking a fifty-year problem."],
+["jwst","James Webb Space Telescope","JWST",2022,"launched 2021","s","Astronomy","ast","Infrared eyes on galaxies from the universe’s first few hundred million years.","unfolding"]
+];
+const LINKS=("pythag>plato heraclitus>plato parmenides>plato socrates>plato plato>aristotle democritus>epicurus epicurus>lucretius lucretius>bruno lucretius>montaigne democritus>dalton empedocles>aristotle "+
+"pythag>kepler pythag>boethius homer>virgil homer>joyce virgil>dante ovid>shakespeare ovid>bernini plato>plotinus plotinus>augustine plato>pico plato>raphael aristotle>raphael plato>baudrillard "+
+"aristotle>avicenna aristotle>averroes aristotle>aquinas avicenna>aquinas averroes>aquinas farabi>avicenna ghazali>averroes maimonides>aquinas aristotle>maimonides euclid>alhazen ptolemy>alhazen ptolemy>copernicus aristarchus>copernicus euclid>riemann euclid>spinoza "+
+"brahmagupta>khwarizmi khwarizmi>fibonacci hippocrates>galen galen>vesalius avicenna>paracelsus jabir>paracelsus alhazen>kepler boethius>guido chant>guido chant>hildegard chant>perotin perotin>josquin josquin>palestrina palestrina>bach "+
+"augustine>petrarch aquinas>dante petrarch>erasmus montaigne>shakespeare montaigne>descartes montaigne>pascal brunelleschi>leonardo leonardo>raphael laocoon>michelangelo copernicus>kepler tycho>kepler kepler>newton galileo>newton "+
+"descartes>spinoza descartes>leibniz machiavelli>hobbes hobbes>locke bacon>boyle boyle>newton hooke>newton hooke>leeuwenhoek harvey>descartes huygens>newton confucius>leibniz galileo>milton caravaggio>rembrandt cervantes>dostoevsky "+
+"locke>hume locke>voltaire locke>rousseau newton>voltaire newton>emilie leibniz>emilie newton>kant hume>kant rousseau>kant hume>smith leibniz>voltaire rousseau>wordsworth rousseau>wollstonecraft herder>goethe herder>hegel kant>hegel kant>schopenhauer "+
+"hegel>marx hegel>kierkegaard buddha>schopenhauer schopenhauer>wagner schopenhauer>nietzsche wagner>nietzsche wagner>debussy haydn>mozart haydn>beethoven mozart>beethoven bach>mozart bach>beethoven beethoven>wagner "+
+"linnaeus>darwin lyell>darwin darwin>nietzsche darwin>james darwin>freud darwin>bergson mendel>dna lavoisier>dalton boyle>lavoisier dalton>mendeleev mendeleev>curie curie>rutherford rutherford>bohr planck>einstein planck>bohr bohr>heisenberg "+
+"faraday>maxwell maxwell>einstein riemann>einstein wollstonecraft>mshelley lovelace>turing turner>monet monet>kandinsky wagner>kandinsky schoenberg>kandinsky monet>vangogh "+
+"kierkegaard>heidegger kierkegaard>sartre nietzsche>heidegger nietzsche>foucault nietzsche>kubrick husserl>heidegger heidegger>sartre heidegger>arendt heidegger>derrida sartre>beauvoir wollstonecraft>beauvoir beauvoir>haraway hegel>dubois "+
+"marx>fanon sartre>fanon kafka>camus dostoevsky>camus dostoevsky>nietzsche joyce>beckett joyce>gellmann yeats>achebe freud>woolf james>woolf russell>wittgenstein godel>turing russell>godel "+
+"hubble>cmb einstein>ligo einstein>eht turing>deeplearning dna>genome genome>crispr deeplearning>alphafold duchamp>cage duchamp>warhol schoenberg>cage cage>reich reich>techno armstrong>miles beatles>radiohead "+
+"baudrillard>matrix descartes>bostrom descartes>chalmers gibson>matrix noether>higgs sputnik>apollo pauling>dna planck>pauling popper>kuhn "+
+"pythag>hydraulis euclid>archimedes archimedes>galileo gutenberg>erasmus newton>herschel kekule>pauling").split(" ");
+
+const LN=["m","a","s"],LC=["#e8b563","#e07bd0","#7fd6ff"],LNAME=["Philosophy","Arts & culture","Science & technology"];
+const ECHO={unfolding:["The Unfolding","https://claude.ai/artifact/5vz346gdLFoWywSLDK4a1X","cosmic time from the first instant to now"],
+quantum:["Quantum Verse","https://claude.ai/artifact/Lon9Gy1FYH6uv8qybZxrfW","a dive from your fingertip to the Planck length"],
+dims:["Higher Dimensions","https://claude.ai/artifact/4jfnXs4haF3JHGT7C78aGz","shadows, slices and spaces beyond three"],
+mandel:["Psychedelic Mandelbrot","https://claude.ai/artifact/2995zK43Qkazd4zdbMe5hS","the geometry of roughness, zoomed"],
+elements:["The Elements","https://claude.ai/artifact/FKLFP9afZm4ZZSjKY7v7ia","what the world is made of"]};
+const DISC=[["ast","Astronomy & cosmology","unfolding","an Astronomy companion is in development"],["phy","Physics","quantum","a Theoretical physics companion is in development"],["che","Chemistry","elements",""],
+["bio","Life & earth sciences","","a Biology companion is in development"],["mat","Mathematics","dims","mandel"],["tec","Technology & computing","","a Technology companion is in development"]];
+
+const uOf=y=>{for(let i=0;i<10;i++)if(y<B[i+1])return i+(y-B[i])/(B[i+1]-B[i]);return 9.999};
+const yOf=u=>{const i=Math.max(0,Math.min(9,Math.floor(u)));return B[i]+(u-i)*(B[i+1]-B[i])};
+const fy=y=>{y=Math.round(y);return y<0?(-y)+" BCE":y<1000?y+" CE":String(y)};
+
+const F=RAW.map(r=>({id:r[0],name:r[1],short:r[2],y:r[3],dates:r[4],lane:LN.indexOf(r[5]),field:r[6],disc:r[7],idea:r[8],echo:r[9]||"",ins:[],outs:[]}));
+const byId={};F.forEach(f=>{f.u=uOf(f.y);f.era=Math.min(9,Math.floor(f.u));byId[f.id]=f});
+const L=[];LINKS.forEach(s=>{const [a,b]=s.split(">");if(byId[a]&&byId[b]){L.push([byId[a],byId[b]]);byId[a].outs.push(byId[b]);byId[b].ins.push(byId[a])}else console.warn("missing",s)});
+for(let l=0;l<3;l++)F.filter(f=>f.lane===l).sort((a,b)=>a.u-b.u).forEach((f,k)=>f.row=k%3);
+const DEN=[0,1,2].map(l=>ERA.map((_,e)=>F.filter(f=>f.lane===l&&f.era===e).length));
+const DMAX=Math.max(...DEN.flat());
+
+/* ---------- state ---------- */
+let camU=0.5,tU=0.5,playing=false,sel=null,curE=-1,drag=null,last=performance.now(),t=0;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- canvas ---------- */
+const cv=$("#cv"),g=cv.getContext("2d");
+let W=0,H=0,top=0,bot=0,laneY=[0,0,0],gap=18,eraW=600,N=0,P=null;
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const HUE=ERA.map(e=>hex(e.h));
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const SH=Array.from({length:7},()=>({x:(rnd()*2-1)*1.3,y:(rnd()*2-1)*.7,w:.5+rnd()*.7,h:.4+rnd()*.6,r:(rnd()*2-1)*.6}));
+const HUB=Array.from({length:34},()=>({x:rnd()*2-1,y:rnd()*2-1,p:rnd()*6.28}));
+const EDG=[];HUB.forEach((h,i)=>{HUB.map((o,j)=>[j,(o.x-h.x)**2+(o.y-h.y)**2]).filter(d=>d[0]!==i).sort((a,b)=>a[1]-b[1]).slice(0,2).forEach(d=>EDG.push([i,d[0]]))});
+const LZ=[];{let x=.1,y=0,z=0;for(let i=0;i<7000;i++){const dt=.005,dx=10*(y-x),dy=x*(28-z)-y,dz=x*y-8/3*z;x+=dx*dt;y+=dy*dt;z+=dz*dt;if(i>300)LZ.push(x,z)}}
+const fr=v=>v-Math.floor(v);
+const o=[0,0,0];
+function motif(e,i,t){
+ const cx=W/2,cy=(top+bot)/2,R=Math.min(W*.5,(bot-top)*.62),TAU=6.2832;let x,y,b=.75;
+ switch(e){
+ case 0:{const k=i%5,rr=R*[1,.75,.667,.5,.333][k],a=i*2.39996+t*.05*(k+1)*(k%2?1:-1);x=cx+rr*Math.cos(a)*1.35;y=cy+rr*Math.sin(a)*.62;break}
+ case 1:{const a=i/N*TAU,D=R*.66,E=R*.27,w=t*.04;x=cx+(D*Math.cos(a+w)+E*Math.cos(a*9+w*7))*1.35;y=cy+(D*Math.sin(a+w)+E*Math.sin(a*9+w*7))*.72;break}
+ case 2:{const k=i%3,a=i/N*TAU+t*.025*(k===1?-1:1),p=Math.abs(Math.cos(6*a)),rr=i%9===0?R*1.02:R*(.22+.78*p)*(1-k*.28);x=cx+rr*Math.cos(a);y=cy+rr*Math.sin(a)*.86;b=.55+.45*p;break}
+ case 3:{const vx=cx,vy=top+(bot-top)*.22,j=i>>1;if(i%2===0){const ln=j%23,s=fr(Math.floor(j/23)/(N/46)+t*.03),ex=cx+(ln/22-.5)*W*2.4,ey=bot+60;x=vx+(ex-vx)*s;y=vy+(ey-vy)*s;b=.25+.75*s}else{const r=j%12,s=fr((r+t*.12)/12),q=s*s,u=fr(Math.floor(j/12)/(N/24));x=vx+(u*2-1)*W*1.2*q;y=vy+(bot+60-vy)*q;b=.2+.8*s}break}
+ case 4:{const k=i%7;if(k===6){const a=i*2.4;x=cx+Math.cos(a)*R*.05*fr(i*.37);y=cy+Math.sin(a)*R*.05*fr(i*.37);b=1;break}const A=R*(.22+.16*k),ec=.38,bb=A*Math.sqrt(1-ec*ec),ph=i*2.39996+t*.6/Math.pow(k+1,1.5);x=cx+(A*Math.cos(ph)+A*ec)*1.3;y=cy+bb*Math.sin(ph)*.72;break}
+ case 5:{const cols=Math.round(Math.sqrt(N*W/(bot-top+1))),rows=Math.ceil(N/cols),gx=i%cols,gy=Math.floor(i/cols);x=(gx+.5)/cols*W;y=top-20+(gy+.5)/rows*(bot-top+40);const d=x/W-(fr(t*.05)*1.6-.3);b=.18+.82*Math.exp(-d*d*28);break}
+ case 6:{const f=i/N,rr=R*1.35*Math.sqrt(f),a=f*42+t*.22/(.12+f);x=cx+rr*Math.cos(a)*1.35+Math.sin(f*90+t)*R*.05;y=cy+rr*Math.sin(a)*.62+Math.cos(f*70+t*1.3)*R*.05;b=.4+.6*(1-f);break}
+ case 7:{const k=i%7,s=SH[k],u=fr(Math.sin(i*12.9898)*43758.5),v=fr(Math.sin(i*78.233)*12345.67),lx=(u-.5)*s.w*R,ly=(v-.5)*s.h*R,r=s.r+Math.sin(t*.12+k)*.06;x=cx+s.x*R+lx*Math.cos(r)-ly*Math.sin(r);y=cy+s.y*R*.8+lx*Math.sin(r)+ly*Math.cos(r);b=.35+.65*fr(k*.37+.2);break}
+ case 8:{const n=LZ.length/2,j=(i*5+Math.floor(t*50))%n;x=cx+LZ[2*j]/21*R*1.25;y=cy-(LZ[2*j+1]-25)/24*R*.85;break}
+ default:{const ed=EDG[i%EDG.length],h1=HUB[ed[0]],h2=HUB[ed[1]],s=fr(Math.floor(i/EDG.length)*.13+t*.1),
+  ax=cx+(h1.x+.04*Math.sin(t*.3+h1.p))*R*1.5,ay=cy+(h1.y+.04*Math.cos(t*.3+h1.p))*R*.85,bx=cx+(h2.x+.04*Math.sin(t*.3+h2.p))*R*1.5,by=cy+(h2.y+.04*Math.cos(t*.3+h2.p))*R*.85;
+  x=ax+(bx-ax)*s;y=ay+(by-ay)*s;b=.35+.65*Math.abs(Math.sin(s*3.14));}
+ }
+ o[0]=x;o[1]=y;o[2]=b;
+}
+function resize(){
+ const dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+ const ph=W<600;top=ph?96:92;bot=H-(ph?168:120);
+ const span=(bot-top)/3;laneY=[top+span*.5,top+span*1.5,top+span*2.5];gap=Math.max(14,span*.3);
+ eraW=ph?W*1.05:Math.max(520,W*.6);
+ const n=ph?650:1200;if(n!==N){N=n;P=new Float32Array(N*2);for(let i=0;i<N;i++){P[2*i]=Math.random()*W;P[2*i+1]=Math.random()*H}}
+}
+const ro=new ResizeObserver(resize);ro.observe(cv);
+const X=u=>W/2+(u-camU)*eraW;
+const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const LCC=LC.map(hex);
+
+function frame(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;if(!RM)t+=dt;
+ if(playing){tU=Math.min(9.999,tU+dt*.075);if(tU>=9.999)setPlay(false)}
+ if(!drag)camU+=(tU-camU)*(RM?1:Math.min(1,dt*4));
+ if(!W){requestAnimationFrame(frame);return}
+ const e0=Math.max(0,Math.min(8,Math.floor(camU-.5))),fr0=Math.max(0,Math.min(1,camU-.5-e0)),f=fr0*fr0*(3-2*fr0),e1=e0+1;
+ const ca=HUE[e0],cb=HUE[e1],col=[0,1,2].map(i=>Math.round(ca[i]+(cb[i]-ca[i])*f));
+ g.globalCompositeOperation="source-over";g.fillStyle="#05050c";g.fillRect(0,0,W,H);
+ const rg=g.createRadialGradient(W/2,(top+bot)/2,0,W/2,(top+bot)/2,Math.max(W,H)*.7);rg.addColorStop(0,rgba(col,.13));rg.addColorStop(1,rgba(col,0));g.fillStyle=rg;g.fillRect(0,0,W,H);
+ // the Zeitgeist field
+ g.globalCompositeOperation="lighter";g.fillStyle=rgba(col,1);const k=RM?1:Math.min(1,dt*3);
+ for(let i=0;i<N;i++){motif(e0,i,t);let x=o[0],y=o[1],b=o[2];if(f>0){motif(e1,i,t);x+=(o[0]-x)*f;y+=(o[1]-y)*f;b+=(o[2]-b)*f}
+  P[2*i]+=(x-P[2*i])*k;P[2*i+1]+=(y-P[2*i+1])*k;g.globalAlpha=.42*b;g.fillRect(P[2*i],P[2*i+1],1.7,1.7)}
+ g.globalAlpha=1;
+ // era boundaries
+ g.globalCompositeOperation="source-over";g.font='12px "IBM Plex Mono",monospace';g.textAlign="left";
+ for(let i=0;i<=10;i++){const x=X(i);if(x<-5||x>W+5)continue;g.strokeStyle="rgba(236,232,223,.09)";g.beginPath();g.moveTo(x,top-12);g.lineTo(x,bot+12);g.stroke();
+  if(i>0&&i<10){g.fillStyle="rgba(236,232,223,.42)";g.fillText(fy(B[i]),x+6,bot+26)}}
+ // three currents
+ for(let l=0;l<3;l++){
+  const pts=[];for(let x=-10;x<=W+10;x+=10){const u=camU+(x-W/2)/eraW,q=Math.max(0,Math.min(9,u-.5)),i0=Math.floor(q),i1=Math.min(9,i0+1),d=(DEN[l][i0]+(DEN[l][i1]-DEN[l][i0])*(q-i0))/DMAX;
+   pts.push([x,laneY[l]+Math.sin(x*.007+t*.35+l*2)*5,4+d*gap*1.6])}
+  g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]-p[2]):g.moveTo(p[0],p[1]-p[2]));for(let i=pts.length-1;i>=0;i--)g.lineTo(pts[i][0],pts[i][1]+pts[i][2]);
+  g.closePath();g.fillStyle=rgba(LCC[l],.07);g.fill();
+  g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=rgba(LCC[l],.28);g.lineWidth=1;g.stroke()}
+ // positions
+ for(const fg of F){fg.sx=X(fg.u);fg.sy=laneY[fg.lane]+(fg.row-1)*gap}
+ // threads of influence
+ const rel=new Set(sel?[sel,...sel.ins,...sel.outs]:[]);
+ const arc=(a,b)=>{const mx=(a.sx+b.sx)/2,my=Math.min(a.sy,b.sy)-Math.min(160,Math.abs(b.sx-a.sx)*.2)-14;g.beginPath();g.moveTo(a.sx,a.sy);g.quadraticCurveTo(mx,my,b.sx,b.sy);g.stroke()};
+ g.lineWidth=1;
+ for(const [a,b] of L){if((a.sx<-20&&b.sx<-20)||(a.sx>W+20&&b.sx>W+20))continue;if(sel&&(a===sel||b===sel))continue;g.strokeStyle=rgba(LCC[a.lane],sel?.05:.11);arc(a,b)}
+ if(sel){g.lineWidth=1.6;for(const [a,b] of L){if(a!==sel&&b!==sel)continue;const gr=g.createLinearGradient(a.sx,a.sy,b.sx,b.sy);gr.addColorStop(0,rgba(LCC[a.lane],.9));gr.addColorStop(1,rgba(LCC[b.lane],.9));g.strokeStyle=gr;arc(a,b)}}
+ // stars
+ const vis=[];
+ for(const fg of F){if(fg.sx<-30||fg.sx>W+30)continue;const near=Math.max(0,1-Math.abs(fg.u-camU)/1.1),hi=rel.has(fg),c=LCC[fg.lane];
+  const a=sel?(hi?1:.25+.3*near):.35+.65*near,r=fg===sel?6:hi?4.2:2.4+1.4*near;
+  g.fillStyle=rgba(c,a*.18);g.beginPath();g.arc(fg.sx,fg.sy,r*3.2,0,6.283);g.fill();
+  g.fillStyle=rgba(c,a);g.beginPath();g.arc(fg.sx,fg.sy,r,0,6.283);g.fill();
+  if(fg===sel){g.strokeStyle=rgba(c,.9);g.lineWidth=1.2;g.beginPath();g.arc(fg.sx,fg.sy,11+Math.sin(t*3)*1.5,0,6.283);g.stroke()}
+  vis.push({fg,pr:fg===sel?3:hi?2:near,a})}
+ // labels, greedy so none collide
+ vis.sort((p,q)=>q.pr-p.pr);const placed=[];g.textAlign="left";g.lineJoin="round";
+ for(const v of vis){if(v.pr<.08)continue;const fg=v.fg,big=v.pr>=2;g.font=(big?'500 14px':'13px')+' "IBM Plex Sans",sans-serif';
+  const w=g.measureText(fg.short).width,x=fg.sx+(fg===sel?10:7),y=fg.sy+4.5,bx=[x-2,y-12,x+w+4,y+4];
+  if(x+w>W-4&&!big)continue;if(placed.some(p=>!(bx[2]<p[0]||bx[0]>p[2]||bx[3]<p[1]||bx[1]>p[3]))){if(!big)continue}
+  placed.push(bx);g.strokeStyle="rgba(5,5,12,.85)";g.lineWidth=4;g.strokeText(fg.short,x,y);g.fillStyle=rgba(LCC[fg.lane],big?1:Math.min(1,.25+v.pr));g.fillText(fg.short,x,y)}
+ // clock
+ const e=Math.min(9,Math.max(0,Math.floor(camU)));
+ $("#yr").textContent=fy(yOf(camU));
+ if(e!==curE)renderEra(e);
+ if(!rangeDrag&&Math.abs(+rng.value-camU)>.0005)rng.value=camU.toFixed(3);
+ $("#rate").textContent=playing?"about "+Math.round((B[e+1]-B[e])*.075)+" years a second":"";
+ requestAnimationFrame(frame);
+}
+
+/* ---------- the age below ---------- */
+const lists=$("#cols"),axes=$("#axes");
+function renderEra(e){
+ curE=e;const E=ERA[e];document.documentElement.style.setProperty("--hue",E.h);
+ $("#ename").textContent=E.n;$("#eh").textContent=E.n;$("#ey").textContent=E.y;
+ $("#zq").textContent="“"+E.q+"”";$("#zc").textContent=E.c;$("#zt").textContent=E.z;
+ $("#zask").textContent=E.ask;$("#zmet").textContent=E.met;$("#zsnd").textContent=E.snd;$("#braid").textContent=E.b;
+ const pv=e?ERA[e-1].k:null;
+ axes.innerHTML=AX.map((a,i)=>`<div class="ax"><span>${a[0]}</span><div class="rail">${pv?`<i class="ghost" style="left:${(pv[i]+1)*50}%"></i>`:""}<i class="dot" style="left:${(E.k[i]+1)*50}%"></i></div><span>${a[1]}</span></div>`).join("");
+ lists.innerHTML=[0,1,2].map(l=>{const fs=F.filter(f=>f.lane===l&&f.era===e).sort((a,b)=>a.y-b.y);
+  return `<div class="col" style="--lc:${LC[l]}"><h3><i style="background:${LC[l]}"></i>${LNAME[l]}<b>${fs.length}</b></h3>${fs.map(f=>`<button class="fi" type="button" data-id="${f.id}" aria-pressed="${f===sel}"><span class="nm">${esc(f.name)}</span><span class="dt">${esc(f.dates)}</span><span class="fd">${esc(f.field)}</span><span class="id">${esc(f.idea)}</span></button>`).join("")}</div>`}).join("");
+ const ec={};F.filter(f=>f.era===e&&f.echo).forEach(f=>(ec[f.echo]=ec[f.echo]||[]).push(f.short));
+ $("#ech").innerHTML=Object.keys(ec).length?Object.entries(ec).map(([k,v])=>`<li><a href="${ECHO[k][1]}">${ECHO[k][0]}</a><small>${esc(v.join(", "))}: ${ECHO[k][2]}</small></li>`).join(""):`<li>No companion yet for this age.<small>Its threads lead forward: follow them on the river above.</small></li>`;
+ document.querySelectorAll("#ticks button").forEach((b,i)=>b.setAttribute("aria-current",i===e));
+ document.querySelectorAll(".strip").forEach(s=>s.querySelectorAll("span").forEach((c,i)=>c.classList.toggle("cur",i===e)));
+ document.querySelectorAll(".sd").forEach(d=>d.classList.toggle("in",byId[d.dataset.id].era===e));
+ try{history.replaceState(null,"","#"+E.id)}catch(_){}
+ $("#prev").disabled=e===0;$("#next").disabled=e===9;
+ if(snd.on)snd.era(e);
+}
+
+/* ---------- figure card ---------- */
+const card=$("#card");
+function select(f,move){
+ sel=f;
+ document.querySelectorAll("[data-id][aria-pressed]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===(f&&f.id)));
+ if(!f){card.classList.remove("on");card.innerHTML="";return}
+ const pills=a=>a.length?`<div class="pills">${a.map(x=>`<button class="pill" type="button" data-id="${x.id}" style="color:${LC[x.lane]}">${esc(x.short)}</button>`).join("")}</div>`:`<p style="color:var(--faint);margin:0;font-size:14px">None charted here.</p>`;
+ const ec=f.echo?`<a class="echo" href="${ECHO[f.echo][1]}">Explore in ${ECHO[f.echo][0]}</a>`:"";
+ card.innerHTML=`<button class="x" type="button" id="cx" aria-label="Close">×</button><h3>${esc(f.name)}</h3><div class="dt">${esc(f.dates)}</div>
+ <span class="chip" style="color:${LC[f.lane]}">${LNAME[f.lane]}: ${esc(f.field)}</span><p>${esc(f.idea)}</p>
+ <h4>Drew on</h4>${pills(f.ins)}<h4>Shaped</h4>${pills(f.outs)}${ec}`;
+ card.classList.add("on");card.scrollTop=0;
+ if(move){tU=f.u;setPlay(false)}
+ $("#sname").textContent=f.lane===2?f.name+", "+fy(f.y)+": "+f.idea:"";
+}
+
+/* ---------- STEM rows ---------- */
+$("#stem").innerHTML=DISC.map(d=>{const fs=F.filter(f=>f.disc===d[0]);
+ const link=d[2]?`<a href="${ECHO[d[2]][1]}">${ECHO[d[2]][0]}</a>`:"",x2=d[3]==="mandel"?` and <a href="${ECHO.mandel[1]}">${ECHO.mandel[0]}</a>`:"";
+ const more=d[3]&&d[3]!=="mandel"?(link?"; ":"")+d[3]:"";
+ return `<div class="srow"><div class="lb">${d[1]}<small>${link}${x2}${more}</small></div><div class="strip">${Array.from({length:10},()=>"<span></span>").join("")}${fs.map(f=>`<button class="sd" type="button" data-id="${f.id}" aria-pressed="false" title="${esc(f.name)}, ${fy(f.y)}" aria-label="${esc(f.name)}, ${fy(f.y)}" style="left:${f.u*10}%;top:${30+((f.row-1)*14)+20}%"></button>`).join("")}</div></div>`}).join("");
+$("#saxis").innerHTML=ERA.map(e=>`<span>${e.s}</span>`).join("");
+
+/* ---------- controls ---------- */
+const rng=$("#t");let rangeDrag=false;
+$("#ticks").innerHTML=ERA.map((e,i)=>`<button type="button" data-era="${i}" title="${e.n}">${e.s}</button>`).join("");
+const goEra=i=>{i=Math.max(0,Math.min(9,i));tU=i+.5;setPlay(false)};
+rng.addEventListener("input",()=>{rangeDrag=true;tU=camU=+rng.value;setPlay(false)});
+rng.addEventListener("change",()=>{rangeDrag=false});
+function setPlay(p){playing=p;const b=$("#play");b.textContent=p?"Pause":"Play";b.setAttribute("aria-pressed",p);if(p&&tU>=9.99)tU=camU=0}
+$("#play").addEventListener("click",()=>setPlay(!playing));
+$("#prev").addEventListener("click",()=>goEra(curE-1));
+$("#next").addEventListener("click",()=>goEra(curE+1));
+document.addEventListener("click",ev=>{
+ const d=ev.target.closest("[data-id]");if(d){const f=byId[d.dataset.id];select(f,true);if(!d.closest(".card"))$("#stage").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});return}
+ const r=ev.target.closest("[data-era]");if(r){goEra(+r.dataset.era);return}
+ if(ev.target.id==="cx")select(null)});
+document.addEventListener("keydown",ev=>{if(ev.target.matches("input,textarea"))return;if(ev.key==="ArrowRight")goEra(curE+1);else if(ev.key==="ArrowLeft")goEra(curE-1);else if(ev.key==="Escape")select(null)});
+$("#names").innerHTML=F.map(f=>`<option value="${esc(f.name)}">`).join("");
+$("#q").addEventListener("change",ev=>{const v=ev.target.value.trim().toLowerCase();const f=F.find(f=>f.name.toLowerCase()===v)||F.find(f=>f.name.toLowerCase().includes(v)||f.short.toLowerCase().includes(v));if(v&&f){select(f,true);$("#stage").scrollIntoView({behavior:RM?"auto":"smooth"});ev.target.value=""}});
+cv.addEventListener("pointerdown",ev=>{drag={x:ev.clientX,y:ev.clientY,u:camU,moved:false,id:ev.pointerId}});
+cv.addEventListener("pointermove",ev=>{if(!drag)return;const dx=ev.clientX-drag.x;if(!drag.moved&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(ev.clientY-drag.y)){drag.moved=true;cv.setPointerCapture(drag.id);cv.classList.add("drag");setPlay(false)}
+ if(drag.moved){camU=tU=Math.max(0,Math.min(9.999,drag.u-dx/eraW))}});
+const endDrag=ev=>{if(!drag)return;const d=drag;drag=null;cv.classList.remove("drag");if(d.moved)return;
+ const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let best=null,bd=22*22;
+ for(const f of F){const q=(f.sx-x)**2+(f.sy-y)**2;if(q<bd){bd=q;best=f}}select(best,false)};
+cv.addEventListener("pointerup",endDrag);cv.addEventListener("pointercancel",()=>{drag=null;cv.classList.remove("drag")});
+
+/* ---------- the sound of each age ---------- */
+const S=s=>2**(s/12);
+const SND=[
+ {root:220,r:[1,9/8,81/64,4/3,3/2,27/16,243/128,2,9/4],pat:[0,4,7,4,2,4,3,1],bpm:66,w:"triangle",dec:1.8,dr:[.5,.75]},
+ {root:196,n:[0,2,3,5,7,9,10,12,14],pat:[0,2,4,3,1,0,4,7,5,4],bpm:80,w:"sine",dec:1.2,dr:[.5]},
+ {root:147,n:[0,2,3,5,7,9,10,12],pat:[0,1,2,1,3,2,1,0,4,3,2,1],bpm:46,w:"sine",dec:2.6,par:1.5,dr:[.5,.75]},
+ {root:196,n:[0,2,4,5,7,9,10,12,14,16],pat:[0,2,4,2,1,3,5,3],bpm:72,w:"triangle",dec:1.6,chord:1,dr:[.5]},
+ {root:220,n:[0,2,3,5,7,8,11,12,14,15],pat:[0,2,4,7,4,2,1,3,5,7,5,3],bpm:150,w:"sawtooth",dec:.45,bass:[0,-2,-4,-5],dr:[]},
+ {root:262,n:[0,2,4,5,7,9,11,12,14,16],pat:[0,4,2,4,0,4,2,4,1,4,3,4,1,4,3,4],bpm:150,w:"triangle",dec:.5,mel:[7,9,8,7,6,5,4,2],dr:[]},
+ {root:196,n:[0,2,3,5,7,8,11,12,13,15,17],pat:[0,4,7,9,10,7,4,2,5,8,10,8],bpm:64,w:"sine",dec:2.8,dr:[.5,.5*S(7)],vib:1},
+ {root:233,n:[0,2,4,6,8,10,12,14],pat:[0,3,1,5,2,6,4,0,7,2],bpm:84,w:"triangle",dec:2,dr:[.5,.5*S(6)]},
+ {root:165,n:[0,2,3,5,7,10,12,14],pat:[0,2,4,0,2,4,1,3,5,1,3,5],bpm:220,w:"sine",dec:.3,phase:1,dr:[.25]},
+ {root:220,n:[0,3,5,7,10,12,15,17,19,22],pat:[0,2,4,6,8,6,4,2,1,3,5,9,5,3],bpm:256,w:"square",dec:.22,dr:[.25,.375]}];
+const snd={on:false,ac:null,m:null,lp:null,dro:[],step:0,next:0,e:0,timer:0,
+ start(){if(!this.ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;this.ac=new AC();this.m=this.ac.createGain();this.m.gain.value=.16;this.lp=this.ac.createBiquadFilter();this.lp.type="lowpass";this.lp.frequency.value=1900;this.lp.connect(this.m);this.m.connect(this.ac.destination);
+   for(let i=0;i<2;i++){const os=this.ac.createOscillator(),gn=this.ac.createGain();os.type="sine";gn.gain.value=0;os.connect(gn);gn.connect(this.m);os.start();this.dro.push([os,gn])}}
+  this.ac.resume();this.on=true;this.next=this.ac.currentTime+.1;this.era(curE);this.timer=setInterval(()=>this.tick(),30);return true},
+ stop(){this.on=false;clearInterval(this.timer);if(this.ac){const n=this.ac.currentTime;this.dro.forEach(d=>d[1].gain.setTargetAtTime(0,n,.3))}},
+ era(e){this.e=e;this.step=0;const s=SND[e],n=this.ac.currentTime;this.dro.forEach((d,i)=>{const r=s.dr[i];if(r){d[0].frequency.setTargetAtTime(s.root*r,n,.4);d[1].gain.setTargetAtTime(.05,n,.8)}else d[1].gain.setTargetAtTime(0,n,.4)})},
+ note(f,t,w,dec,v){const a=this.ac,os=a.createOscillator(),gn=a.createGain();os.type=w;os.frequency.value=f;gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+.012);gn.gain.exponentialRampToValueAtTime(.0001,t+dec);
+  os.connect(gn);gn.connect(w==="sawtooth"||w==="square"?this.lp:this.m);os.start(t);os.stop(t+dec+.05);
+  if(SND[this.e].vib){const l=a.createOscillator(),lg=a.createGain();l.frequency.value=5.2;lg.gain.value=f*.006;l.connect(lg);lg.connect(os.frequency);l.start(t);l.stop(t+dec)}},
+ tick(){const a=this.ac;while(this.next<a.currentTime+.15){const s=SND[this.e],st=this.step,fq=i=>s.root*(s.r?s.r[Math.min(i,s.r.length-1)]:S(s.n[i%s.n.length]+12*Math.floor(i/s.n.length))),i=s.pat[st%s.pat.length],v=s.w==="square"||s.w==="sawtooth"?.18:.32;
+   this.note(fq(i),this.next,s.w,s.dec,v);
+   if(s.par)this.note(fq(i)*s.par,this.next,s.w,s.dec,v*.6);
+   if(s.chord&&st%4===0){this.note(fq(i+2),this.next,s.w,s.dec*1.4,v*.5);this.note(fq(i+4),this.next,s.w,s.dec*1.4,v*.5)}
+   if(s.bass&&st%6===0)this.note(s.root/2*S(s.bass[Math.floor(st/6)%s.bass.length]),this.next,"triangle",2,.4);
+   if(s.mel&&st%4===0)this.note(fq(s.mel[Math.floor(st/4)%s.mel.length])*2,this.next,"sine",1.1,.16);
+   if(s.phase)this.note(fq(s.pat[(st+Math.floor(st/36))%s.pat.length])*2,this.next+.012,"sine",s.dec,v*.5);
+   this.next+=60/s.bpm/2;this.step++}}};
+$("#snd").addEventListener("click",ev=>{const b=ev.currentTarget;try{if(snd.on){snd.stop();b.setAttribute("aria-pressed","false")}else if(snd.start())b.setAttribute("aria-pressed","true")}catch(_){b.setAttribute("aria-pressed","false")}});
+
+/* ---------- start ---------- */
+const startHash=()=>{const i=ERA.findIndex(e=>"#"+e.id===location.hash);if(i>=0){tU=camU=i+.5;rng.value=camU}};
+startHash();addEventListener("hashchange",()=>{const i=ERA.findIndex(e=>"#"+e.id===location.hash);if(i>=0&&i!==curE)goEra(i)});
+resize();renderEra(Math.floor(camU));
+if(innerWidth>600)select(byId[F.filter(f=>f.era===curE&&f.outs.length).sort((a,b)=>b.outs.length-a.outs.length)[0].id],false);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
