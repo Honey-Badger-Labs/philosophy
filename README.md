@@ -10,3 +10,7 @@ An interactive history of ideas: philosophy, the arts and science as three braid
 A single static `index.html` with no build step. Each age has its own link, e.g. `#enlightenment`.
 
 Dates are approximate; the river stretches time so each age gets a screen. Compass positions and root metaphors are interpretation.
+
+## Licence
+
+The code is free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE); commercial use needs a licence from the copyright holder (open an issue to ask). Everything else (text, data, documentation, images and the name) is all rights reserved. [LICENSE-CONTENT.md](LICENSE-CONTENT.md) says exactly which files are which.
